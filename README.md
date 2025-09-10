@@ -1,0 +1,2 @@
+# FightSched
+Cīņas sporta tabulas.
