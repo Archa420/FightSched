@@ -1,0 +1,7 @@
+docs/prototype/
+pnpm-lock.yaml
+.next/
+supabase/.temp/
+docs/demo/demo-data.json
+tests/fixtures/db-snapshot.json
+supabase/seed.sql

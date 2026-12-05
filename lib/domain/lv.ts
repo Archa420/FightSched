@@ -1,0 +1,165 @@
+/**
+ * Latvian formatting helpers, ported from docs/prototype/cinu-kalendars.html.
+ * All calendar maths happens in Europe/Riga, whatever the server or browser time zone is.
+ */
+
+export const TZ = "Europe/Riga";
+
+export const MONTHS_SHORT = [
+  "janv",
+  "febr",
+  "marts",
+  "apr",
+  "maijs",
+  "jūn",
+  "jūl",
+  "aug",
+  "sept",
+  "okt",
+  "nov",
+  "dec",
+] as const;
+
+export const MONTHS_FULL = [
+  "janvāris",
+  "februāris",
+  "marts",
+  "aprīlis",
+  "maijs",
+  "jūnijs",
+  "jūlijs",
+  "augusts",
+  "septembris",
+  "oktobris",
+  "novembris",
+  "decembris",
+] as const;
+
+export const WEEKDAYS = [
+  "svētdiena",
+  "pirmdiena",
+  "otrdiena",
+  "trešdiena",
+  "ceturtdiena",
+  "piektdiena",
+  "sestdiena",
+] as const;
+
+/** Latvian singular/plural: 1, 21, 31… take the singular; 11 takes the plural. */
+export const plural = (n: number, one: string, many: string): string =>
+  n % 10 === 1 && n % 100 !== 11 ? one : many;
+
+export const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+export type RigaParts = {
+  year: number;
+  /** 0–11 */
+  month: number;
+  day: number;
+  /** 0 = Sunday */
+  weekday: number;
+  hour: number;
+  minute: number;
+};
+
+const partsFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+  hourCycle: "h23",
+});
+
+export function rigaParts(date: Date): RigaParts {
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(partsFormat.formatToParts(date).find((p) => p.type === type)?.value);
+  const year = get("year");
+  const month = get("month") - 1;
+  const day = get("day");
+  return {
+    year,
+    month,
+    day,
+    weekday: new Date(Date.UTC(year, month, day)).getUTCDay(),
+    hour: get("hour"),
+    minute: get("minute"),
+  };
+}
+
+/** Calendar day number in Riga, for comparing dates regardless of time of day. */
+function rigaDayNumber(date: Date): number {
+  const p = rigaParts(date);
+  return Math.round(Date.UTC(p.year, p.month, p.day) / 864e5);
+}
+
+/** Whole calendar days from `now` to `date` in Riga (0 = same day, negative = past). */
+export const daysUntil = (date: Date, now: Date): number =>
+  rigaDayNumber(date) - rigaDayNumber(now);
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/** "19:00" */
+export function fmtTime(date: Date): string {
+  const p = rigaParts(date);
+  return `${pad2(p.hour)}:${pad2(p.minute)}`;
+}
+
+/** "Sestdiena, 12. decembris • 19:00" */
+export function whenLine(date: Date): string {
+  const p = rigaParts(date);
+  return `${cap(WEEKDAYS[p.weekday])}, ${p.day}. ${MONTHS_FULL[p.month]} • ${fmtTime(date)}`;
+}
+
+/** "12. decembris", with the year appended when it differs from `now`'s year. */
+export function fmtDate(date: Date, now: Date): string {
+  const p = rigaParts(date);
+  const year = p.year !== rigaParts(now).year ? ` ${p.year}` : "";
+  return `${p.day}. ${MONTHS_FULL[p.month]}${year}`;
+}
+
+/** "12. dec." — no dot after the unabbreviated "marts" and "maijs". */
+export function fmtShort(date: Date): string {
+  const p = rigaParts(date);
+  const m = MONTHS_SHORT[p.month];
+  return `${p.day}. ${m}${m === "marts" || m === "maijs" ? "" : "."}`;
+}
+
+/** Month heading for grouped lists: "Decembris 2026". */
+export function monthLabel(date: Date): string {
+  const p = rigaParts(date);
+  return `${cap(MONTHS_FULL[p.month])} ${p.year}`;
+}
+
+/** "šodien", "rīt", "vakar", "pēc 5 dienām", "pirms 21 dienas". */
+export function relDays(date: Date, now: Date): string {
+  const n = daysUntil(date, now);
+  if (n === 0) return "šodien";
+  if (n === 1) return "rīt";
+  if (n === -1) return "vakar";
+  return n > 0
+    ? `pēc ${n} ${plural(n, "dienas", "dienām")}`
+    : `pirms ${-n} ${plural(-n, "dienas", "dienām")}`;
+}
+
+export type Countdown = { days: number; hours: number; minutes: number; seconds: number };
+
+export function countdown(target: Date, now: Date): Countdown {
+  let s = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+  const days = Math.floor(s / 86400);
+  s %= 86400;
+  const hours = Math.floor(s / 3600);
+  s %= 3600;
+  const minutes = Math.floor(s / 60);
+  return { days, hours, minutes, seconds: s % 60 };
+}
+
+/** URL slug from a Latvian/Baltic name: "Mārtiņš Ozols" → "martins-ozols". */
+export const slugify = (text: string): string =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");

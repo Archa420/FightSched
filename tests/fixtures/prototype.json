@@ -1,0 +1,5955 @@
+{
+  "now": "2026-12-03T10:00:00.881Z",
+  "home": {
+    "hero": "bfn14",
+    "upcoming": ["rk26", "zr7", "dk26"],
+    "latestResults": ["rk26-9", "rk26-16", "kgp26-0", "kgp26-9", "bfn13-0", "bfn13-1"],
+    "topFighters": [
+      {
+        "id": "sprogis",
+        "rec": "8-0-0",
+        "wr": 100
+      },
+      {
+        "id": "zarins",
+        "rec": "12-1-0",
+        "wr": 92
+      },
+      {
+        "id": "lacis",
+        "rec": "13-2-0",
+        "wr": 87
+      },
+      {
+        "id": "kalnina",
+        "rec": "5-1-0",
+        "wr": 83
+      },
+      {
+        "id": "vitola",
+        "rec": "14-3-0",
+        "wr": 82
+      }
+    ],
+    "topClubs": [
+      {
+        "id": "boksa-klubs-liepaja",
+        "wr": 92,
+        "rec": "12-1-0"
+      },
+      {
+        "id": "daugavpils-kikbokss",
+        "wr": 84,
+        "rec": "27-5-0"
+      },
+      {
+        "id": "tartu-poksiklubi",
+        "wr": 80,
+        "rec": "8-2-0"
+      },
+      {
+        "id": "rigas-cinu-centrs",
+        "wr": 79,
+        "rec": "27-7-0"
+      },
+      {
+        "id": "terauds-mma",
+        "wr": 78,
+        "rec": "14-3-1"
+      }
+    ],
+    "liveStrip": "#e-rk26",
+    "countdownAt": "2026-12-12T17:00:00.000Z"
+  },
+  "fighters": [
+    {
+      "id": "ozols",
+      "rec": [8, 2, 0],
+      "wm": {
+        "KO": 4,
+        "SUB": 3,
+        "DEC": 1
+      },
+      "wr": 80,
+      "ko": 50,
+      "clubId": "terauds-mma",
+      "hist": ["bfn14-1:r", "bfn13-0:r"]
+    },
+    {
+      "id": "liepins",
+      "rec": [7, 3, 0],
+      "wm": {
+        "KO": 2,
+        "SUB": 1,
+        "DEC": 4
+      },
+      "wr": 70,
+      "ko": 29,
+      "clubId": "ziemelblazma-gym",
+      "hist": ["bfn14-3:r", "bfn13-0:b"]
+    },
+    {
+      "id": "vaitkus",
+      "rec": [11, 4, 0],
+      "wm": {
+        "KO": 5,
+        "SUB": 2,
+        "DEC": 4
+      },
+      "wr": 73,
+      "ko": 45,
+      "clubId": "kaunas-combat",
+      "hist": ["bfn14-1:b", "bfn13-1:r"]
+    },
+    {
+      "id": "berzins",
+      "rec": [6, 1, 1],
+      "wm": {
+        "KO": 2,
+        "SUB": 3,
+        "DEC": 1
+      },
+      "wr": 75,
+      "ko": 33,
+      "clubId": "terauds-mma",
+      "hist": ["bfn14-3:b", "bfn13-1:b"]
+    },
+    {
+      "id": "kalnina",
+      "rec": [5, 1, 0],
+      "wm": {
+        "KO": 1,
+        "SUB": 3,
+        "DEC": 1
+      },
+      "wr": 83,
+      "ko": 20,
+      "clubId": "ziemelblazma-gym",
+      "hist": ["bfn14-0:r", "bfn13-2:r"]
+    },
+    {
+      "id": "tamm",
+      "rec": [6, 2, 0],
+      "wm": {
+        "KO": 2,
+        "SUB": 1,
+        "DEC": 3
+      },
+      "wr": 75,
+      "ko": 33,
+      "clubId": "tallinn-fight-club",
+      "hist": ["bfn14-0:b", "bfn13-2:b"]
+    },
+    {
+      "id": "krumins",
+      "rec": [8, 3, 0],
+      "wm": {
+        "KO": 6,
+        "SUB": 1,
+        "DEC": 1
+      },
+      "wr": 73,
+      "ko": 75,
+      "clubId": "rigas-cinu-centrs",
+      "hist": ["bfn14-2:r", "bfn13-3:b"]
+    },
+    {
+      "id": "nowicki",
+      "rec": [10, 5, 0],
+      "wm": {
+        "KO": 7,
+        "SUB": 1,
+        "DEC": 1
+      },
+      "wr": 67,
+      "ko": 70,
+      "clubId": "gdansk-top-team",
+      "hist": ["bfn14-2:b", "bfn13-3:r"]
+    },
+    {
+      "id": "zarins",
+      "rec": [12, 1, 0],
+      "wm": {
+        "KO": 7,
+        "SUB": 0,
+        "DEC": 5
+      },
+      "wr": 92,
+      "ko": 58,
+      "clubId": "boksa-klubs-liepaja",
+      "hist": ["zr7-0:r", "zr6-0:r"]
+    },
+    {
+      "id": "petraitis",
+      "rec": [9, 3, 1],
+      "wm": {
+        "KO": 4,
+        "SUB": 0,
+        "DEC": 5
+      },
+      "wr": 69,
+      "ko": 44,
+      "clubId": "vilnius-boxing-academy",
+      "hist": ["zr7-0:b", "zr6-1:r"]
+    },
+    {
+      "id": "sprogis",
+      "rec": [8, 0, 0],
+      "wm": {
+        "KO": 5,
+        "SUB": 0,
+        "DEC": 3
+      },
+      "wr": 100,
+      "ko": 63,
+      "clubId": "rigas-cinu-centrs",
+      "hist": ["zr7-1:r", "rk26-1:r", "rk26-3:r", "zr6-2:r"]
+    },
+    {
+      "id": "kask",
+      "rec": [8, 2, 0],
+      "wm": {
+        "KO": 2,
+        "SUB": 0,
+        "DEC": 6
+      },
+      "wr": 80,
+      "ko": 25,
+      "clubId": "tartu-poksiklubi",
+      "hist": ["zr7-1:b", "rk26-5:r", "zr6-3:r"]
+    },
+    {
+      "id": "vitola",
+      "rec": [14, 3, 0],
+      "wm": {
+        "KO": 5,
+        "SUB": 0,
+        "DEC": 9
+      },
+      "wr": 82,
+      "ko": 36,
+      "clubId": "daugavpils-kikbokss",
+      "hist": ["dk26-0:b", "dk25-0:r"]
+    },
+    {
+      "id": "kovalova",
+      "rec": [11, 4, 0],
+      "wm": {
+        "KO": 4,
+        "SUB": 0,
+        "DEC": 7
+      },
+      "wr": 73,
+      "ko": 36,
+      "clubId": "rigas-cinu-centrs",
+      "hist": ["dk26-0:r", "dk25-0:b"]
+    },
+    {
+      "id": "lacis",
+      "rec": [13, 2, 0],
+      "wm": {
+        "KO": 8,
+        "SUB": 0,
+        "DEC": 5
+      },
+      "wr": 87,
+      "ko": 62,
+      "clubId": "daugavpils-kikbokss",
+      "hist": ["dk26-1:b", "kgp26-0:r", "kgp26-1:r", "kgp26-3:r", "dk25-1:r"]
+    },
+    {
+      "id": "mets",
+      "rec": [10, 5, 0],
+      "wm": {
+        "KO": 4,
+        "SUB": 0,
+        "DEC": 6
+      },
+      "wr": 67,
+      "ko": 40,
+      "clubId": "tallinn-fight-club",
+      "hist": ["dk26-1:r", "kgp26-0:b", "kgp26-2:r", "kgp26-5:r", "dk25-1:b"]
+    }
+  ],
+  "clubs": [
+    {
+      "id": "terauds-mma",
+      "n": "Tērauds MMA",
+      "rec": [14, 3, 1],
+      "wm": {
+        "KO": 6,
+        "SUB": 6,
+        "DEC": 2
+      },
+      "members": ["ozols", "berzins"],
+      "countries": ["LV"],
+      "coaches": ["Jānis Kļaviņš"],
+      "sports": ["mma"]
+    },
+    {
+      "id": "ziemelblazma-gym",
+      "n": "Ziemeļblāzma Gym",
+      "rec": [12, 4, 0],
+      "wm": {
+        "KO": 3,
+        "SUB": 4,
+        "DEC": 5
+      },
+      "members": ["liepins", "kalnina"],
+      "countries": ["LV"],
+      "coaches": ["Inga Sīle"],
+      "sports": ["mma"]
+    },
+    {
+      "id": "kaunas-combat",
+      "n": "Kaunas Combat",
+      "rec": [11, 4, 0],
+      "wm": {
+        "KO": 5,
+        "SUB": 2,
+        "DEC": 4
+      },
+      "members": ["vaitkus"],
+      "countries": ["LT"],
+      "coaches": ["Darius Jonaitis"],
+      "sports": ["mma"]
+    },
+    {
+      "id": "tallinn-fight-club",
+      "n": "Tallinn Fight Club",
+      "rec": [16, 7, 0],
+      "wm": {
+        "KO": 6,
+        "SUB": 1,
+        "DEC": 9
+      },
+      "members": ["tamm", "mets"],
+      "countries": ["EE"],
+      "coaches": ["Mart Saar"],
+      "sports": ["mma", "kik"]
+    },
+    {
+      "id": "rigas-cinu-centrs",
+      "n": "Rīgas Cīņu centrs",
+      "rec": [27, 7, 0],
+      "wm": {
+        "KO": 15,
+        "SUB": 1,
+        "DEC": 11
+      },
+      "members": ["krumins", "sprogis", "kovalova"],
+      "countries": ["LV"],
+      "coaches": ["Pēteris Grava"],
+      "sports": ["mma", "boks", "kik"]
+    },
+    {
+      "id": "gdansk-top-team",
+      "n": "Gdańsk Top Team",
+      "rec": [10, 5, 0],
+      "wm": {
+        "KO": 7,
+        "SUB": 1,
+        "DEC": 1
+      },
+      "members": ["nowicki"],
+      "countries": ["PL"],
+      "coaches": ["Paweł Lis"],
+      "sports": ["mma"]
+    },
+    {
+      "id": "boksa-klubs-liepaja",
+      "n": "Boksa klubs Liepāja",
+      "rec": [12, 1, 0],
+      "wm": {
+        "KO": 7,
+        "SUB": 0,
+        "DEC": 5
+      },
+      "members": ["zarins"],
+      "countries": ["LV"],
+      "coaches": ["Aivars Rudzītis"],
+      "sports": ["boks"]
+    },
+    {
+      "id": "vilnius-boxing-academy",
+      "n": "Vilnius Boxing Academy",
+      "rec": [9, 3, 1],
+      "wm": {
+        "KO": 4,
+        "SUB": 0,
+        "DEC": 5
+      },
+      "members": ["petraitis"],
+      "countries": ["LT"],
+      "coaches": ["Rokas Žukas"],
+      "sports": ["boks"]
+    },
+    {
+      "id": "tartu-poksiklubi",
+      "n": "Tartu Poksiklubi",
+      "rec": [8, 2, 0],
+      "wm": {
+        "KO": 2,
+        "SUB": 0,
+        "DEC": 6
+      },
+      "members": ["kask"],
+      "countries": ["EE"],
+      "coaches": ["Mart Saar"],
+      "sports": ["boks"]
+    },
+    {
+      "id": "daugavpils-kikbokss",
+      "n": "Daugavpils Kikbokss",
+      "rec": [27, 5, 0],
+      "wm": {
+        "KO": 13,
+        "SUB": 0,
+        "DEC": 14
+      },
+      "members": ["vitola", "lacis"],
+      "countries": ["LV"],
+      "coaches": ["Sergejs Orlovs"],
+      "sports": ["kik"]
+    }
+  ],
+  "teamSort": {
+    "all": {
+      "wr": [
+        "boksa-klubs-liepaja",
+        "daugavpils-kikbokss",
+        "tartu-poksiklubi",
+        "rigas-cinu-centrs",
+        "terauds-mma",
+        "ziemelblazma-gym",
+        "kaunas-combat",
+        "tallinn-fight-club",
+        "vilnius-boxing-academy",
+        "gdansk-top-team"
+      ],
+      "wins": [
+        "rigas-cinu-centrs",
+        "daugavpils-kikbokss",
+        "tallinn-fight-club",
+        "terauds-mma",
+        "ziemelblazma-gym",
+        "boksa-klubs-liepaja",
+        "kaunas-combat",
+        "gdansk-top-team",
+        "vilnius-boxing-academy",
+        "tartu-poksiklubi"
+      ],
+      "ko": [
+        "gdansk-top-team",
+        "boksa-klubs-liepaja",
+        "rigas-cinu-centrs",
+        "daugavpils-kikbokss",
+        "kaunas-combat",
+        "vilnius-boxing-academy",
+        "terauds-mma",
+        "tallinn-fight-club",
+        "ziemelblazma-gym",
+        "tartu-poksiklubi"
+      ],
+      "size": [
+        "rigas-cinu-centrs",
+        "daugavpils-kikbokss",
+        "terauds-mma",
+        "ziemelblazma-gym",
+        "tallinn-fight-club",
+        "boksa-klubs-liepaja",
+        "tartu-poksiklubi",
+        "kaunas-combat",
+        "vilnius-boxing-academy",
+        "gdansk-top-team"
+      ]
+    },
+    "mma": {
+      "wr": [
+        "rigas-cinu-centrs",
+        "terauds-mma",
+        "ziemelblazma-gym",
+        "kaunas-combat",
+        "tallinn-fight-club",
+        "gdansk-top-team"
+      ],
+      "wins": [
+        "rigas-cinu-centrs",
+        "tallinn-fight-club",
+        "terauds-mma",
+        "ziemelblazma-gym",
+        "kaunas-combat",
+        "gdansk-top-team"
+      ],
+      "ko": [
+        "gdansk-top-team",
+        "rigas-cinu-centrs",
+        "kaunas-combat",
+        "terauds-mma",
+        "tallinn-fight-club",
+        "ziemelblazma-gym"
+      ],
+      "size": [
+        "rigas-cinu-centrs",
+        "terauds-mma",
+        "ziemelblazma-gym",
+        "tallinn-fight-club",
+        "kaunas-combat",
+        "gdansk-top-team"
+      ]
+    },
+    "boks": {
+      "wr": [
+        "boksa-klubs-liepaja",
+        "tartu-poksiklubi",
+        "rigas-cinu-centrs",
+        "vilnius-boxing-academy"
+      ],
+      "wins": [
+        "rigas-cinu-centrs",
+        "boksa-klubs-liepaja",
+        "vilnius-boxing-academy",
+        "tartu-poksiklubi"
+      ],
+      "ko": [
+        "boksa-klubs-liepaja",
+        "rigas-cinu-centrs",
+        "vilnius-boxing-academy",
+        "tartu-poksiklubi"
+      ],
+      "size": [
+        "rigas-cinu-centrs",
+        "boksa-klubs-liepaja",
+        "tartu-poksiklubi",
+        "vilnius-boxing-academy"
+      ]
+    },
+    "kik": {
+      "wr": ["daugavpils-kikbokss", "rigas-cinu-centrs", "tallinn-fight-club"],
+      "wins": ["rigas-cinu-centrs", "daugavpils-kikbokss", "tallinn-fight-club"],
+      "ko": ["rigas-cinu-centrs", "daugavpils-kikbokss", "tallinn-fight-club"],
+      "size": ["rigas-cinu-centrs", "daugavpils-kikbokss", "tallinn-fight-club"]
+    }
+  },
+  "results": {
+    "all": [
+      "rk26-9",
+      "rk26-16",
+      "rk26-26",
+      "rk26-28",
+      "rk26-31",
+      "rk26-35",
+      "rk26-38",
+      "rk26-41",
+      "rk26-48",
+      "rk26-50",
+      "rk26-56",
+      "rk26-57",
+      "kgp26-0",
+      "kgp26-9",
+      "kgp26-16",
+      "kgp26-19",
+      "kgp26-22",
+      "kgp26-23",
+      "kgp26-26",
+      "kgp26-29",
+      "kgp26-30",
+      "kgp26-33",
+      "kgp26-40",
+      "kgp26-41",
+      "kgp26-44",
+      "kgp26-45",
+      "kgp26-46",
+      "kgp26-47",
+      "bfn13-0",
+      "bfn13-1",
+      "bfn13-2",
+      "bfn13-3",
+      "zr6-0",
+      "zr6-1",
+      "zr6-2",
+      "zr6-3",
+      "dk25-0",
+      "dk25-1"
+    ],
+    "mma": ["bfn13-0", "bfn13-1", "bfn13-2", "bfn13-3"],
+    "boks": [
+      "rk26-9",
+      "rk26-16",
+      "rk26-26",
+      "rk26-28",
+      "rk26-31",
+      "rk26-35",
+      "rk26-38",
+      "rk26-41",
+      "rk26-48",
+      "rk26-50",
+      "rk26-56",
+      "rk26-57",
+      "zr6-0",
+      "zr6-1",
+      "zr6-2",
+      "zr6-3"
+    ],
+    "kik": [
+      "kgp26-0",
+      "kgp26-9",
+      "kgp26-16",
+      "kgp26-19",
+      "kgp26-22",
+      "kgp26-23",
+      "kgp26-26",
+      "kgp26-29",
+      "kgp26-30",
+      "kgp26-33",
+      "kgp26-40",
+      "kgp26-41",
+      "kgp26-44",
+      "kgp26-45",
+      "kgp26-46",
+      "kgp26-47",
+      "dk25-0",
+      "dk25-1"
+    ]
+  },
+  "events": {
+    "upcoming:all": ["rk26", "bfn14", "zr7", "dk26"],
+    "upcoming:mma": ["bfn14"],
+    "upcoming:boks": ["rk26", "zr7"],
+    "upcoming:kik": ["dk26"],
+    "past:all": ["kgp26", "bfn13", "zr6", "dk25"],
+    "past:mma": ["bfn13"],
+    "past:boks": ["zr6"],
+    "past:kik": ["kgp26", "dk25"]
+  },
+  "fightersList": {
+    "all": [
+      "vitola",
+      "lacis",
+      "zarins",
+      "vaitkus",
+      "kovalova",
+      "nowicki",
+      "mets",
+      "petraitis",
+      "ozols",
+      "krumins",
+      "sprogis",
+      "kask",
+      "liepins",
+      "berzins",
+      "tamm",
+      "kalnina"
+    ],
+    "mma": ["vaitkus", "nowicki", "ozols", "krumins", "liepins", "berzins", "tamm", "kalnina"],
+    "boks": ["zarins", "petraitis", "sprogis", "kask"],
+    "kik": ["vitola", "lacis", "kovalova", "mets"]
+  },
+  "live": ["rk26"],
+  "upcomingAll": ["bfn14", "zr7", "dk26", "rk26"],
+  "brackets": [
+    {
+      "id": "rk26",
+      "divs": [
+        {
+          "id": "E-M-55",
+          "a": "E",
+          "g": "M",
+          "label": "55 kg"
+        },
+        {
+          "id": "E-M-60",
+          "a": "E",
+          "g": "M",
+          "label": "60 kg"
+        },
+        {
+          "id": "E-M-65",
+          "a": "E",
+          "g": "M",
+          "label": "65 kg"
+        },
+        {
+          "id": "E-M-70",
+          "a": "E",
+          "g": "M",
+          "label": "70 kg"
+        },
+        {
+          "id": "E-M-75",
+          "a": "E",
+          "g": "M",
+          "label": "75 kg"
+        },
+        {
+          "id": "E-M-80",
+          "a": "E",
+          "g": "M",
+          "label": "80 kg"
+        },
+        {
+          "id": "E-M-p90",
+          "a": "E",
+          "g": "M",
+          "label": "+90 kg"
+        },
+        {
+          "id": "E-S-51",
+          "a": "E",
+          "g": "S",
+          "label": "51 kg"
+        },
+        {
+          "id": "E-S-54",
+          "a": "E",
+          "g": "S",
+          "label": "54 kg"
+        },
+        {
+          "id": "E-S-60",
+          "a": "E",
+          "g": "S",
+          "label": "60 kg"
+        },
+        {
+          "id": "E-S-65",
+          "a": "E",
+          "g": "S",
+          "label": "65 kg"
+        },
+        {
+          "id": "Y-M-60",
+          "a": "Y",
+          "g": "M",
+          "label": "60 kg"
+        },
+        {
+          "id": "Y-M-65",
+          "a": "Y",
+          "g": "M",
+          "label": "65 kg"
+        },
+        {
+          "id": "Y-M-75",
+          "a": "Y",
+          "g": "M",
+          "label": "75 kg"
+        },
+        {
+          "id": "Y-S-57",
+          "a": "Y",
+          "g": "S",
+          "label": "57 kg"
+        },
+        {
+          "id": "Y-S-60",
+          "a": "Y",
+          "g": "S",
+          "label": "60 kg"
+        },
+        {
+          "id": "J-M-50",
+          "a": "J",
+          "g": "M",
+          "label": "50 kg"
+        },
+        {
+          "id": "J-M-55",
+          "a": "J",
+          "g": "M",
+          "label": "55 kg"
+        },
+        {
+          "id": "J-S-48",
+          "a": "J",
+          "g": "S",
+          "label": "48 kg"
+        }
+      ],
+      "pick": {
+        "a": "E",
+        "g": "M",
+        "d": "E-M-60"
+      },
+      "ages": ["E", "Y", "J"],
+      "status": {
+        "E-M-55": "done",
+        "E-M-60": "live",
+        "E-M-65": "done",
+        "E-M-70": "upcoming",
+        "E-M-75": "done",
+        "E-M-80": "upcoming",
+        "E-M-p90": "done",
+        "E-S-51": "done",
+        "E-S-54": "upcoming",
+        "E-S-60": "done",
+        "E-S-65": "done",
+        "Y-M-60": "done",
+        "Y-M-65": "done",
+        "Y-M-75": "upcoming",
+        "Y-S-57": "done",
+        "Y-S-60": "upcoming",
+        "J-M-50": "done",
+        "J-M-55": "done",
+        "J-S-48": "upcoming"
+      },
+      "champion": {
+        "E-M-55": "Domantas Paulauskas",
+        "E-M-60": null,
+        "E-M-65": "Raivis Rubenis",
+        "E-M-70": null,
+        "E-M-75": "Matas Stankevičius",
+        "E-M-80": null,
+        "E-M-p90": "Markus Sepp",
+        "E-S-51": "Helena Kukk",
+        "E-S-54": null,
+        "E-S-60": "Evelīna Bērziņa",
+        "E-S-65": "Monta Krastiņa",
+        "Y-M-60": "Renārs Liepiņš",
+        "Y-M-65": "Kristjan Ilves",
+        "Y-M-75": null,
+        "Y-S-57": "Helena Mägi",
+        "Y-S-60": null,
+        "J-M-50": "Karolis Žukauskas",
+        "J-M-55": "Gints Dzenis",
+        "J-S-48": null
+      },
+      "labels": {
+        "E-M-55": "Vīrieši, 55 kg",
+        "E-M-60": "Vīrieši, 60 kg",
+        "E-M-65": "Vīrieši, 65 kg",
+        "E-M-70": "Vīrieši, 70 kg",
+        "E-M-75": "Vīrieši, 75 kg",
+        "E-M-80": "Vīrieši, 80 kg",
+        "E-M-p90": "Vīrieši, +90 kg",
+        "E-S-51": "Sievietes, 51 kg",
+        "E-S-54": "Sievietes, 54 kg",
+        "E-S-60": "Sievietes, 60 kg",
+        "E-S-65": "Sievietes, 65 kg",
+        "Y-M-60": "Jaunieši, 60 kg",
+        "Y-M-65": "Jaunieši, 65 kg",
+        "Y-M-75": "Jaunieši, 75 kg",
+        "Y-S-57": "Jaunietes, 57 kg",
+        "Y-S-60": "Jaunietes, 60 kg",
+        "J-M-50": "Juniori, 50 kg",
+        "J-M-55": "Juniori, 55 kg",
+        "J-S-48": "Juniores, 48 kg"
+      },
+      "bouts": [
+        {
+          "stage": "F",
+          "r": {
+            "n": "1. PF uzvarētājs",
+            "tbd": true
+          },
+          "b": {
+            "n": "2. PF uzvarētājs",
+            "tbd": true
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "5 × 3 min",
+          "title": "Rīgas kausa fināls",
+          "time": "Vakara noslēgumā"
+        },
+        {
+          "stage": "SF",
+          "r": "sprogis",
+          "b": {
+            "n": "Rasmus Ilves",
+            "c": "EE"
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "time": "6. cīņa vakarā"
+        },
+        {
+          "stage": "SF",
+          "r": {
+            "n": "3. CF uzvarētājs",
+            "tbd": true
+          },
+          "b": {
+            "n": "4. CF uzvarētājs",
+            "tbd": true
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "time": "7. cīņa vakarā"
+        },
+        {
+          "stage": "QF",
+          "r": "sprogis",
+          "b": {
+            "n": "Edvīns Krauze",
+            "c": "LV"
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "stage": "QF",
+          "r": {
+            "n": "Lukas Petrauskas",
+            "c": "LT"
+          },
+          "b": {
+            "n": "Rasmus Ilves",
+            "c": "EE"
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "KO (labais āķis)",
+            "rd": 2,
+            "t": "2:15"
+          }
+        },
+        {
+          "stage": "QF",
+          "r": "kask",
+          "b": {
+            "n": "Daniels Siliņš",
+            "c": "LV"
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "live": {
+            "rd": 2,
+            "t": "1:37",
+            "cards": [
+              [10, 9],
+              [10, 9],
+              [9, 10]
+            ]
+          }
+        },
+        {
+          "stage": "QF",
+          "r": {
+            "n": "Tomas Bružas",
+            "c": "LT"
+          },
+          "b": {
+            "n": "Gustavs Lapa",
+            "c": "LV"
+          },
+          "div": "E-M-60",
+          "w": "Pieaugušie · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "time": "Nākamā cīņa"
+        },
+        {
+          "div": "E-M-55",
+          "stage": "SF",
+          "r": {
+            "n": "Domantas Paulauskas",
+            "c": "LT",
+            "age": 34
+          },
+          "b": {
+            "n": "Robin Kukk",
+            "c": "EE",
+            "age": 29
+          },
+          "w": "Pieaugušie · Vīrieši · 55 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Dalīts lēmums (30-27, 28-29, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-55",
+          "stage": "SF",
+          "r": {
+            "n": "Ignas Žukauskas",
+            "c": "LT",
+            "age": 27
+          },
+          "b": {
+            "n": "Haralds Briedis",
+            "c": "LV",
+            "age": 29
+          },
+          "w": "Pieaugušie · Vīrieši · 55 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 29-28, 30-27)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-55",
+          "stage": "F",
+          "r": {
+            "n": "Domantas Paulauskas",
+            "c": "LT",
+            "age": 34
+          },
+          "b": {
+            "n": "Ignas Žukauskas",
+            "c": "LT",
+            "age": 27
+          },
+          "w": "Pieaugušie · Vīrieši · 55 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 55 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 3,
+            "t": "0:55"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Renārs Briedis",
+            "c": "LV",
+            "age": 29
+          },
+          "b": {
+            "n": "Mārcis Dzenis",
+            "c": "LV",
+            "age": 32
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (trīs nokdauni)",
+            "rd": 1,
+            "t": "2:42"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Mārcis Puriņš",
+            "c": "LV",
+            "age": 35
+          },
+          "b": {
+            "n": "Dovydas Stankevičius",
+            "c": "LT",
+            "age": 35
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (kreisais āķis)",
+            "rd": 2,
+            "t": "0:26"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Mareks Vītols",
+            "c": "LV",
+            "age": 25
+          },
+          "b": {
+            "n": "Raivis Rubenis",
+            "c": "LV",
+            "age": 19
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 27-30, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Robin Saar",
+            "c": "EE",
+            "age": 21
+          },
+          "b": {
+            "n": "Edgars Graudiņš",
+            "c": "LV",
+            "age": 39
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 29-28, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "SF",
+          "r": {
+            "n": "Mārcis Dzenis",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Mārcis Puriņš",
+            "c": "LV",
+            "age": 35
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (stūris pārtrauc cīņu)",
+            "rd": 2,
+            "t": "2:21"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "SF",
+          "r": {
+            "n": "Raivis Rubenis",
+            "c": "LV",
+            "age": 19
+          },
+          "b": {
+            "n": "Robin Saar",
+            "c": "EE",
+            "age": 21
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 1,
+            "t": "2:21"
+          }
+        },
+        {
+          "div": "E-M-65",
+          "stage": "F",
+          "r": {
+            "n": "Mārcis Dzenis",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Raivis Rubenis",
+            "c": "LV",
+            "age": 19
+          },
+          "w": "Pieaugušie · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 65 kg",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (stūris pārtrauc cīņu)",
+            "rd": 2,
+            "t": "1:35"
+          }
+        },
+        {
+          "div": "E-M-70",
+          "stage": "SF",
+          "r": {
+            "n": "Toms Eglītis",
+            "c": "LV",
+            "age": 31
+          },
+          "b": {
+            "n": "Oliver Rebane",
+            "c": "EE",
+            "age": 21
+          },
+          "w": "Pieaugušie · Vīrieši · 70 kg",
+          "rounds": "3 × 3 min",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "E-M-70",
+          "stage": "SF",
+          "r": {
+            "n": "Toms Ozoliņš",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Toms Kalniņš",
+            "c": "LV",
+            "age": 39
+          },
+          "w": "Pieaugušie · Vīrieši · 70 kg",
+          "rounds": "3 × 3 min",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "E-M-70",
+          "stage": "F",
+          "r": {
+            "n": "1. PF uzvarētājs",
+            "tbd": true
+          },
+          "b": {
+            "n": "2. PF uzvarētājs",
+            "tbd": true
+          },
+          "w": "Pieaugušie · Vīrieši · 70 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 70 kg",
+          "time": "Pēc iepriekšējās kārtas"
+        },
+        {
+          "div": "E-M-75",
+          "stage": "QF",
+          "r": {
+            "n": "Emīls Rubenis",
+            "c": "LV",
+            "age": 33
+          },
+          "b": {
+            "n": "Rolands Krastiņš",
+            "c": "LV",
+            "age": 32
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 29-28, 30-27)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-75",
+          "stage": "QF",
+          "r": {
+            "n": "Kristers Avotiņš",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Karolis Paulauskas",
+            "c": "LT",
+            "age": 38
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Dalīts lēmums (29-28, 28-29, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-75",
+          "stage": "QF",
+          "r": {
+            "n": "Ralfs Vītols",
+            "c": "LV",
+            "age": 25
+          },
+          "b": {
+            "n": "Matas Stankevičius",
+            "c": "LT",
+            "age": 37
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 27-30, 28-29)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-75",
+          "stage": "QF",
+          "r": {
+            "n": "Robin Ilves",
+            "c": "EE",
+            "age": 24
+          },
+          "b": {
+            "n": "Haralds Ozoliņš",
+            "c": "LV",
+            "age": 29
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (stūris pārtrauc cīņu)",
+            "rd": 1,
+            "t": "1:59"
+          }
+        },
+        {
+          "div": "E-M-75",
+          "stage": "SF",
+          "r": {
+            "n": "Emīls Rubenis",
+            "c": "LV",
+            "age": 33
+          },
+          "b": {
+            "n": "Kristers Avotiņš",
+            "c": "LV",
+            "age": 32
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Dalīts lēmums (27-30, 29-28, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-75",
+          "stage": "SF",
+          "r": {
+            "n": "Matas Stankevičius",
+            "c": "LT",
+            "age": 37
+          },
+          "b": {
+            "n": "Haralds Ozoliņš",
+            "c": "LV",
+            "age": 29
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 30-27)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-75",
+          "stage": "F",
+          "r": {
+            "n": "Kristers Avotiņš",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Matas Stankevičius",
+            "c": "LT",
+            "age": 37
+          },
+          "w": "Pieaugušie · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 75 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 28-29, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-M-80",
+          "stage": "F",
+          "r": {
+            "n": "Markus Kukk",
+            "c": "EE",
+            "age": 33
+          },
+          "b": {
+            "n": "Dovydas Žukauskas",
+            "c": "LT",
+            "age": 36
+          },
+          "w": "Pieaugušie · Vīrieši · 80 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 80 kg",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "E-M-p90",
+          "stage": "F",
+          "r": {
+            "n": "Kristjan Kukk",
+            "c": "EE",
+            "age": 29
+          },
+          "b": {
+            "n": "Markus Sepp",
+            "c": "EE",
+            "age": 27
+          },
+          "w": "Pieaugušie · Vīrieši · +90 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · +90 kg",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "KO (kreisais āķis)",
+            "rd": 3,
+            "t": "0:36"
+          }
+        },
+        {
+          "div": "E-S-51",
+          "stage": "SF",
+          "r": {
+            "n": "Helena Kukk",
+            "c": "EE",
+            "age": 19
+          },
+          "b": {
+            "n": "Liisa Mägi",
+            "c": "EE",
+            "age": 36
+          },
+          "w": "Pieaugušie · Sievietes · 51 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 30-27)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-S-51",
+          "stage": "SF",
+          "r": {
+            "n": "Helena Sepp",
+            "c": "EE",
+            "age": 38
+          },
+          "b": {
+            "n": "Agate Puriņa",
+            "c": "LV",
+            "age": 24
+          },
+          "w": "Pieaugušie · Sievietes · 51 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 27-30, 28-29)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-S-51",
+          "stage": "F",
+          "r": {
+            "n": "Helena Kukk",
+            "c": "EE",
+            "age": 19
+          },
+          "b": {
+            "n": "Agate Puriņa",
+            "c": "LV",
+            "age": 24
+          },
+          "w": "Pieaugušie · Sievietes · 51 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 51 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (kreisais āķis)",
+            "rd": 3,
+            "t": "1:48"
+          }
+        },
+        {
+          "div": "E-S-54",
+          "stage": "SF",
+          "r": {
+            "n": "Anete Puriņa",
+            "c": "LV",
+            "age": 30
+          },
+          "b": {
+            "n": "Kamilė Urbonaitė",
+            "c": "LT",
+            "age": 19
+          },
+          "w": "Pieaugušie · Sievietes · 54 kg",
+          "rounds": "3 × 3 min",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "E-S-54",
+          "stage": "SF",
+          "r": {
+            "n": "Estere Kalniņa",
+            "c": "LV",
+            "age": 21
+          },
+          "b": {
+            "n": "Anete Zariņa",
+            "c": "LV",
+            "age": 23
+          },
+          "w": "Pieaugušie · Sievietes · 54 kg",
+          "rounds": "3 × 3 min",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "E-S-54",
+          "stage": "F",
+          "r": {
+            "n": "1. PF uzvarētājs",
+            "tbd": true
+          },
+          "b": {
+            "n": "2. PF uzvarētājs",
+            "tbd": true
+          },
+          "w": "Pieaugušie · Sievietes · 54 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 54 kg",
+          "time": "Pēc iepriekšējās kārtas"
+        },
+        {
+          "div": "E-S-60",
+          "stage": "F",
+          "r": {
+            "n": "Evelīna Bērziņa",
+            "c": "LV",
+            "age": 24
+          },
+          "b": {
+            "n": "Dārta Puriņa",
+            "c": "LV",
+            "age": 27
+          },
+          "w": "Pieaugušie · Sievietes · 60 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 60 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 29-28, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-S-65",
+          "stage": "SF",
+          "r": {
+            "n": "Dārta Kalniņa",
+            "c": "LV",
+            "age": 40
+          },
+          "b": {
+            "n": "Monta Krastiņa",
+            "c": "LV",
+            "age": 19
+          },
+          "w": "Pieaugušie · Sievietes · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (trīs nokdauni)",
+            "rd": 3,
+            "t": "0:46"
+          }
+        },
+        {
+          "div": "E-S-65",
+          "stage": "SF",
+          "r": {
+            "n": "Liisa Rebane",
+            "c": "EE",
+            "age": 21
+          },
+          "b": {
+            "n": "Ugnė Kazlauskaitė",
+            "c": "LT",
+            "age": 31
+          },
+          "w": "Pieaugušie · Sievietes · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Dalīts lēmums (27-30, 29-28, 28-29)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "E-S-65",
+          "stage": "F",
+          "r": {
+            "n": "Monta Krastiņa",
+            "c": "LV",
+            "age": 19
+          },
+          "b": {
+            "n": "Ugnė Kazlauskaitė",
+            "c": "LT",
+            "age": 31
+          },
+          "w": "Pieaugušie · Sievietes · 65 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 65 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "Y-M-60",
+          "stage": "SF",
+          "r": {
+            "n": "Dāvis Dzenis",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Renārs Liepiņš",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (trīs nokdauni)",
+            "rd": 1,
+            "t": "0:54"
+          }
+        },
+        {
+          "div": "Y-M-60",
+          "stage": "SF",
+          "r": {
+            "n": "Niks Kalniņš",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Oliver Sepp",
+            "c": "EE",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (stūris pārtrauc cīņu)",
+            "rd": 3,
+            "t": "2:20"
+          }
+        },
+        {
+          "div": "Y-M-60",
+          "stage": "F",
+          "r": {
+            "n": "Renārs Liepiņš",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Niks Kalniņš",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 60 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 60 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Sander Saar",
+            "c": "EE",
+            "age": 17
+          },
+          "b": {
+            "n": "Kristjan Sepp",
+            "c": "EE",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 30-27)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Niks Zvirbulis",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Markus Mägi",
+            "c": "EE",
+            "age": 17
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "KO (kreisais āķis)",
+            "rd": 3,
+            "t": "0:31"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Raivis Vītols",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Kristjan Ilves",
+            "c": "EE",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 28-29, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "QF",
+          "r": {
+            "n": "Toms Puriņš",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Mārcis Eglītis",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 3,
+            "t": "0:10"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "SF",
+          "r": {
+            "n": "Sander Saar",
+            "c": "EE",
+            "age": 17
+          },
+          "b": {
+            "n": "Markus Mägi",
+            "c": "EE",
+            "age": 17
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (kreisais āķis)",
+            "rd": 2,
+            "t": "2:29"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "SF",
+          "r": {
+            "n": "Kristjan Ilves",
+            "c": "EE",
+            "age": 18
+          },
+          "b": {
+            "n": "Toms Puriņš",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais āķis)",
+            "rd": 3,
+            "t": "1:12"
+          }
+        },
+        {
+          "div": "Y-M-65",
+          "stage": "F",
+          "r": {
+            "n": "Sander Saar",
+            "c": "EE",
+            "age": 17
+          },
+          "b": {
+            "n": "Kristjan Ilves",
+            "c": "EE",
+            "age": 18
+          },
+          "w": "Jaunieši · Vīrieši · 65 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 65 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 28-29, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "Y-M-75",
+          "stage": "F",
+          "r": {
+            "n": "Haralds Liepiņš",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Ralfs Graudiņš",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Jaunieši · Vīrieši · 75 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 75 kg",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "Y-S-57",
+          "stage": "F",
+          "r": {
+            "n": "Helena Mägi",
+            "c": "EE",
+            "age": 17
+          },
+          "b": {
+            "n": "Gabija Petrauskaitė",
+            "c": "LT",
+            "age": 18
+          },
+          "w": "Jaunieši · Sievietes · 57 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 57 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 30-27)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "Y-S-60",
+          "stage": "SF",
+          "r": {
+            "n": "Sofia Sepp",
+            "c": "EE",
+            "age": 18
+          },
+          "b": {
+            "n": "Marta Liepiņa",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Jaunieši · Sievietes · 60 kg",
+          "rounds": "3 × 3 min",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "Y-S-60",
+          "stage": "SF",
+          "r": {
+            "n": "Liisa Saar",
+            "c": "EE",
+            "age": 18
+          },
+          "b": {
+            "n": "Estere Avotiņa",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Jaunieši · Sievietes · 60 kg",
+          "rounds": "3 × 3 min",
+          "time": "Šodien vēlāk"
+        },
+        {
+          "div": "Y-S-60",
+          "stage": "F",
+          "r": {
+            "n": "1. PF uzvarētājs",
+            "tbd": true
+          },
+          "b": {
+            "n": "2. PF uzvarētājs",
+            "tbd": true
+          },
+          "w": "Jaunieši · Sievietes · 60 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 60 kg",
+          "time": "Pēc iepriekšējās kārtas"
+        },
+        {
+          "div": "J-M-50",
+          "stage": "SF",
+          "r": {
+            "n": "Martin Sepp",
+            "c": "EE",
+            "age": 16
+          },
+          "b": {
+            "n": "Ralfs Eglītis",
+            "c": "LV",
+            "age": 15
+          },
+          "w": "Juniori · Vīrieši · 50 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 28-29, 28-29)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "J-M-50",
+          "stage": "SF",
+          "r": {
+            "n": "Karolis Žukauskas",
+            "c": "LT",
+            "age": 15
+          },
+          "b": {
+            "n": "Toms Rubenis",
+            "c": "LV",
+            "age": 15
+          },
+          "w": "Juniori · Vīrieši · 50 kg",
+          "rounds": "3 × 3 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 29-28)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "J-M-50",
+          "stage": "F",
+          "r": {
+            "n": "Ralfs Eglītis",
+            "c": "LV",
+            "age": 15
+          },
+          "b": {
+            "n": "Karolis Žukauskas",
+            "c": "LT",
+            "age": 15
+          },
+          "w": "Juniori · Vīrieši · 50 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 50 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 28-29, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "J-M-55",
+          "stage": "F",
+          "r": {
+            "n": "Rokas Stankevičius",
+            "c": "LT",
+            "age": 16
+          },
+          "b": {
+            "n": "Gints Dzenis",
+            "c": "LV",
+            "age": 15
+          },
+          "w": "Juniori · Vīrieši · 55 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 55 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 27-30, 27-30)",
+            "rd": 3,
+            "t": "3:00"
+          }
+        },
+        {
+          "div": "J-S-48",
+          "stage": "F",
+          "r": {
+            "n": "Agate Krastiņa",
+            "c": "LV",
+            "age": 16
+          },
+          "b": {
+            "n": "Sofia Saar",
+            "c": "EE",
+            "age": 16
+          },
+          "w": "Juniori · Sievietes · 48 kg",
+          "rounds": "3 × 3 min",
+          "title": "Čempiona cīņa · 48 kg",
+          "time": "Šodien vēlāk"
+        }
+      ]
+    },
+    {
+      "id": "kgp26",
+      "divs": [
+        {
+          "id": "E-M-635",
+          "a": "E",
+          "g": "M",
+          "label": "-63,5 kg"
+        },
+        {
+          "id": "E-M-67",
+          "a": "E",
+          "g": "M",
+          "label": "-67 kg"
+        },
+        {
+          "id": "E-M-71",
+          "a": "E",
+          "g": "M",
+          "label": "-71 kg"
+        },
+        {
+          "id": "E-M-75",
+          "a": "E",
+          "g": "M",
+          "label": "-75 kg"
+        },
+        {
+          "id": "E-M-81",
+          "a": "E",
+          "g": "M",
+          "label": "-81 kg"
+        },
+        {
+          "id": "E-M-p91",
+          "a": "E",
+          "g": "M",
+          "label": "+91 kg"
+        },
+        {
+          "id": "E-S-56",
+          "a": "E",
+          "g": "S",
+          "label": "-56 kg"
+        },
+        {
+          "id": "E-S-60",
+          "a": "E",
+          "g": "S",
+          "label": "-60 kg"
+        },
+        {
+          "id": "E-S-65",
+          "a": "E",
+          "g": "S",
+          "label": "-65 kg"
+        },
+        {
+          "id": "J-M-635",
+          "a": "J",
+          "g": "M",
+          "label": "-63,5 kg"
+        },
+        {
+          "id": "J-M-71",
+          "a": "J",
+          "g": "M",
+          "label": "-71 kg"
+        },
+        {
+          "id": "J-S-56",
+          "a": "J",
+          "g": "S",
+          "label": "-56 kg"
+        },
+        {
+          "id": "C-M-57",
+          "a": "C",
+          "g": "M",
+          "label": "-57 kg"
+        },
+        {
+          "id": "C-S-52",
+          "a": "C",
+          "g": "S",
+          "label": "-52 kg"
+        },
+        {
+          "id": "V-M-86",
+          "a": "V",
+          "g": "M",
+          "label": "-86 kg"
+        },
+        {
+          "id": "V-M-p91",
+          "a": "V",
+          "g": "M",
+          "label": "+91 kg"
+        }
+      ],
+      "pick": {
+        "a": "E",
+        "g": "M",
+        "d": "E-M-75"
+      },
+      "ages": ["E", "J", "C", "V"],
+      "status": {
+        "E-M-635": "done",
+        "E-M-67": "done",
+        "E-M-71": "done",
+        "E-M-75": "done",
+        "E-M-81": "done",
+        "E-M-p91": "done",
+        "E-S-56": "done",
+        "E-S-60": "done",
+        "E-S-65": "done",
+        "J-M-635": "done",
+        "J-M-71": "done",
+        "J-S-56": "done",
+        "C-M-57": "done",
+        "C-S-52": "done",
+        "V-M-86": "done",
+        "V-M-p91": "done"
+      },
+      "champion": {
+        "E-M-635": "Emīls Krastiņš",
+        "E-M-67": "Raivis Graudiņš",
+        "E-M-71": "Toms Briedis",
+        "E-M-75": "Roberts Lācis",
+        "E-M-81": "Dovydas Urbonas",
+        "E-M-p91": "Matas Butkus",
+        "E-S-56": "Austėja Urbonaitė",
+        "E-S-60": "Marta Strode",
+        "E-S-65": "Sofia Rebane",
+        "J-M-635": "Rolands Zvirbulis",
+        "J-M-71": "Niks Liepiņš",
+        "J-S-56": "Anete Liepiņa",
+        "C-M-57": "Mārcis Kalniņš",
+        "C-S-52": "Sintija Puriņa",
+        "V-M-86": "Matas Vasiliauskas",
+        "V-M-p91": "Emīls Zvirbulis"
+      },
+      "labels": {
+        "E-M-635": "Vīrieši, -63,5 kg",
+        "E-M-67": "Vīrieši, -67 kg",
+        "E-M-71": "Vīrieši, -71 kg",
+        "E-M-75": "Vīrieši, -75 kg",
+        "E-M-81": "Vīrieši, -81 kg",
+        "E-M-p91": "Vīrieši, +91 kg",
+        "E-S-56": "Sievietes, -56 kg",
+        "E-S-60": "Sievietes, -60 kg",
+        "E-S-65": "Sievietes, -65 kg",
+        "J-M-635": "Juniori, -63,5 kg",
+        "J-M-71": "Juniori, -71 kg",
+        "J-S-56": "Juniores, -56 kg",
+        "C-M-57": "Vecākie kadeti, -57 kg",
+        "C-S-52": "Vecākās kadetes, -52 kg",
+        "V-M-86": "Veterāni, -86 kg",
+        "V-M-p91": "Veterāni, +91 kg"
+      },
+      "bouts": [
+        {
+          "stage": "F",
+          "r": "lacis",
+          "b": "mets",
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "5 × 2 min",
+          "title": "Grand Prix fināls",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (49-46, 48-47, 49-46)",
+            "rd": 5,
+            "t": "2:00"
+          }
+        },
+        {
+          "stage": "SF",
+          "r": "lacis",
+          "b": {
+            "n": "Mantas Kazlauskas",
+            "c": "LT"
+          },
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "stage": "SF",
+          "r": "mets",
+          "b": {
+            "n": "Paulius Grigas",
+            "c": "LT"
+          },
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 3,
+            "t": "1:12"
+          }
+        },
+        {
+          "stage": "QF",
+          "r": "lacis",
+          "b": {
+            "n": "Deniss Volkovs",
+            "c": "LV"
+          },
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais tiešais)",
+            "rd": 1,
+            "t": "1:44"
+          }
+        },
+        {
+          "stage": "QF",
+          "r": {
+            "n": "Karl Põder",
+            "c": "EE"
+          },
+          "b": {
+            "n": "Mantas Kazlauskas",
+            "c": "LT"
+          },
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 28-29, 28-29)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "stage": "QF",
+          "r": "mets",
+          "b": {
+            "n": "Jānis Ēcis",
+            "c": "LV"
+          },
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Dalīts lēmums (29-28, 28-29, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "stage": "QF",
+          "r": {
+            "n": "Oskars Dreimanis",
+            "c": "LV"
+          },
+          "b": {
+            "n": "Paulius Grigas",
+            "c": "LT"
+          },
+          "div": "E-M-75",
+          "w": "Pieaugušie · Vīrieši · -75 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (sitieni ar ceļgalu)",
+            "rd": 2,
+            "t": "0:58"
+          }
+        },
+        {
+          "div": "E-M-635",
+          "stage": "SF",
+          "r": {
+            "n": "Mareks Dzenis",
+            "c": "LV",
+            "age": 27
+          },
+          "b": {
+            "n": "Oliver Ilves",
+            "c": "EE",
+            "age": 23
+          },
+          "w": "Pieaugušie · Vīrieši · -63,5 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais tiešais)",
+            "rd": 2,
+            "t": "0:22"
+          }
+        },
+        {
+          "div": "E-M-635",
+          "stage": "SF",
+          "r": {
+            "n": "Markus Saar",
+            "c": "EE",
+            "age": 33
+          },
+          "b": {
+            "n": "Emīls Krastiņš",
+            "c": "LV",
+            "age": 22
+          },
+          "w": "Pieaugušie · Vīrieši · -63,5 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "KO (augstais sitiens ar kāju)",
+            "rd": 3,
+            "t": "1:45"
+          }
+        },
+        {
+          "div": "E-M-635",
+          "stage": "F",
+          "r": {
+            "n": "Mareks Dzenis",
+            "c": "LV",
+            "age": 27
+          },
+          "b": {
+            "n": "Emīls Krastiņš",
+            "c": "LV",
+            "age": 22
+          },
+          "w": "Pieaugušie · Vīrieši · -63,5 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -63,5 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 28-29, 28-29)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "QF",
+          "r": {
+            "n": "Karolis Jankauskas",
+            "c": "LT",
+            "age": 31
+          },
+          "b": {
+            "n": "Mareks Celms",
+            "c": "LV",
+            "age": 20
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (augstais sitiens ar kāju)",
+            "rd": 2,
+            "t": "1:23"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "QF",
+          "r": {
+            "n": "Raivis Graudiņš",
+            "c": "LV",
+            "age": 21
+          },
+          "b": {
+            "n": "Emīls Ozoliņš",
+            "c": "LV",
+            "age": 22
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais tiešais)",
+            "rd": 3,
+            "t": "0:52"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "QF",
+          "r": {
+            "n": "Sander Sepp",
+            "c": "EE",
+            "age": 37
+          },
+          "b": {
+            "n": "Renārs Krastiņš",
+            "c": "LV",
+            "age": 34
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "QF",
+          "r": {
+            "n": "Aigars Avotiņš",
+            "c": "LV",
+            "age": 26
+          },
+          "b": {
+            "n": "Raivis Kalniņš",
+            "c": "LV",
+            "age": 40
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "SF",
+          "r": {
+            "n": "Karolis Jankauskas",
+            "c": "LT",
+            "age": 31
+          },
+          "b": {
+            "n": "Raivis Graudiņš",
+            "c": "LV",
+            "age": 21
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (sitieni ar ceļgalu)",
+            "rd": 1,
+            "t": "0:22"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "SF",
+          "r": {
+            "n": "Sander Sepp",
+            "c": "EE",
+            "age": 37
+          },
+          "b": {
+            "n": "Aigars Avotiņš",
+            "c": "LV",
+            "age": 26
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (augstais sitiens ar kāju)",
+            "rd": 1,
+            "t": "1:04"
+          }
+        },
+        {
+          "div": "E-M-67",
+          "stage": "F",
+          "r": {
+            "n": "Raivis Graudiņš",
+            "c": "LV",
+            "age": 21
+          },
+          "b": {
+            "n": "Sander Sepp",
+            "c": "EE",
+            "age": 37
+          },
+          "w": "Pieaugušie · Vīrieši · -67 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -67 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (augstais sitiens ar kāju)",
+            "rd": 1,
+            "t": "1:57"
+          }
+        },
+        {
+          "div": "E-M-71",
+          "stage": "SF",
+          "r": {
+            "n": "Toms Briedis",
+            "c": "LV",
+            "age": 23
+          },
+          "b": {
+            "n": "Dāvis Celms",
+            "c": "LV",
+            "age": 24
+          },
+          "w": "Pieaugušie · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-71",
+          "stage": "SF",
+          "r": {
+            "n": "Edgars Vītols",
+            "c": "LV",
+            "age": 33
+          },
+          "b": {
+            "n": "Martin Kukk",
+            "c": "EE",
+            "age": 33
+          },
+          "w": "Pieaugušie · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Dalīts lēmums (27-30, 29-28, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-71",
+          "stage": "F",
+          "r": {
+            "n": "Toms Briedis",
+            "c": "LV",
+            "age": 23
+          },
+          "b": {
+            "n": "Martin Kukk",
+            "c": "EE",
+            "age": 33
+          },
+          "w": "Pieaugušie · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -71 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-81",
+          "stage": "SF",
+          "r": {
+            "n": "Haralds Rubenis",
+            "c": "LV",
+            "age": 34
+          },
+          "b": {
+            "n": "Renārs Dzenis",
+            "c": "LV",
+            "age": 38
+          },
+          "w": "Pieaugušie · Vīrieši · -81 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "KO (augstais sitiens ar kāju)",
+            "rd": 1,
+            "t": "0:53"
+          }
+        },
+        {
+          "div": "E-M-81",
+          "stage": "SF",
+          "r": {
+            "n": "Ralfs Avotiņš",
+            "c": "LV",
+            "age": 34
+          },
+          "b": {
+            "n": "Dovydas Urbonas",
+            "c": "LT",
+            "age": 38
+          },
+          "w": "Pieaugušie · Vīrieši · -81 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Dalīts lēmums (27-30, 29-28, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-81",
+          "stage": "F",
+          "r": {
+            "n": "Renārs Dzenis",
+            "c": "LV",
+            "age": 38
+          },
+          "b": {
+            "n": "Dovydas Urbonas",
+            "c": "LT",
+            "age": 38
+          },
+          "w": "Pieaugušie · Vīrieši · -81 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -81 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 28-29, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-M-p91",
+          "stage": "F",
+          "r": {
+            "n": "Matas Butkus",
+            "c": "LT",
+            "age": 27
+          },
+          "b": {
+            "n": "Mārcis Krastiņš",
+            "c": "LV",
+            "age": 20
+          },
+          "w": "Pieaugušie · Vīrieši · +91 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · +91 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-S-56",
+          "stage": "SF",
+          "r": {
+            "n": "Līva Strode",
+            "c": "LV",
+            "age": 37
+          },
+          "b": {
+            "n": "Monta Kalniņa",
+            "c": "LV",
+            "age": 28
+          },
+          "w": "Pieaugušie · Sievietes · -56 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 28-29, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-S-56",
+          "stage": "SF",
+          "r": {
+            "n": "Austėja Urbonaitė",
+            "c": "LT",
+            "age": 33
+          },
+          "b": {
+            "n": "Grete Sepp",
+            "c": "EE",
+            "age": 34
+          },
+          "w": "Pieaugušie · Sievietes · -56 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (30-27, 30-27, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-S-56",
+          "stage": "F",
+          "r": {
+            "n": "Monta Kalniņa",
+            "c": "LV",
+            "age": 28
+          },
+          "b": {
+            "n": "Austėja Urbonaitė",
+            "c": "LT",
+            "age": 33
+          },
+          "w": "Pieaugušie · Sievietes · -56 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -56 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 27-30, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-S-60",
+          "stage": "SF",
+          "r": {
+            "n": "Marta Strode",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Elza Vītola",
+            "c": "LV",
+            "age": 40
+          },
+          "w": "Pieaugušie · Sievietes · -60 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Dalīts lēmums (30-27, 28-29, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-S-60",
+          "stage": "SF",
+          "r": {
+            "n": "Mia Kukk",
+            "c": "EE",
+            "age": 30
+          },
+          "b": {
+            "n": "Liisa Sepp",
+            "c": "EE",
+            "age": 20
+          },
+          "w": "Pieaugušie · Sievietes · -60 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 29-28, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "E-S-60",
+          "stage": "F",
+          "r": {
+            "n": "Marta Strode",
+            "c": "LV",
+            "age": 32
+          },
+          "b": {
+            "n": "Mia Kukk",
+            "c": "EE",
+            "age": 30
+          },
+          "w": "Pieaugušie · Sievietes · -60 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -60 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 3,
+            "t": "1:49"
+          }
+        },
+        {
+          "div": "E-S-65",
+          "stage": "F",
+          "r": {
+            "n": "Katrīna Dzene",
+            "c": "LV",
+            "age": 30
+          },
+          "b": {
+            "n": "Sofia Rebane",
+            "c": "EE",
+            "age": 25
+          },
+          "w": "Pieaugušie · Sievietes · -65 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -65 kg",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (sitieni ar ceļgalu)",
+            "rd": 3,
+            "t": "0:35"
+          }
+        },
+        {
+          "div": "J-M-635",
+          "stage": "SF",
+          "r": {
+            "n": "Krišjānis Rubenis",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Rolands Zvirbulis",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Juniori · Vīrieši · -63,5 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 28-29, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-635",
+          "stage": "SF",
+          "r": {
+            "n": "Dāvis Strods",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Niks Briedis",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Juniori · Vīrieši · -63,5 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 27-30, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-635",
+          "stage": "F",
+          "r": {
+            "n": "Rolands Zvirbulis",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Niks Briedis",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Juniori · Vīrieši · -63,5 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -63,5 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 29-28, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "QF",
+          "r": {
+            "n": "Oliver Kukk",
+            "c": "EE",
+            "age": 18
+          },
+          "b": {
+            "n": "Aigars Eglītis",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 27-30, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "QF",
+          "r": {
+            "n": "Lukas Žukauskas",
+            "c": "LT",
+            "age": 18
+          },
+          "b": {
+            "n": "Toms Krastiņš",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (sitieni ar ceļgalu)",
+            "rd": 2,
+            "t": "0:52"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "QF",
+          "r": {
+            "n": "Edgars Briedis",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Niks Liepiņš",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (27-30, 28-29, 28-29)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "QF",
+          "r": {
+            "n": "Matas Jankauskas",
+            "c": "LT",
+            "age": 18
+          },
+          "b": {
+            "n": "Krišjānis Ozoliņš",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 29-28, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "SF",
+          "r": {
+            "n": "Aigars Eglītis",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Lukas Žukauskas",
+            "c": "LT",
+            "age": 18
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "SF",
+          "r": {
+            "n": "Niks Liepiņš",
+            "c": "LV",
+            "age": 17
+          },
+          "b": {
+            "n": "Matas Jankauskas",
+            "c": "LT",
+            "age": 18
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 3,
+            "t": "0:45"
+          }
+        },
+        {
+          "div": "J-M-71",
+          "stage": "F",
+          "r": {
+            "n": "Aigars Eglītis",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Niks Liepiņš",
+            "c": "LV",
+            "age": 17
+          },
+          "w": "Juniori · Vīrieši · -71 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -71 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Dalīts lēmums (28-29, 29-28, 27-30)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "J-S-56",
+          "stage": "F",
+          "r": {
+            "n": "Anete Liepiņa",
+            "c": "LV",
+            "age": 18
+          },
+          "b": {
+            "n": "Evelīna Dzene",
+            "c": "LV",
+            "age": 18
+          },
+          "w": "Juniori · Sievietes · -56 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -56 kg",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Dalīts lēmums (30-27, 28-29, 29-28)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "C-M-57",
+          "stage": "SF",
+          "r": {
+            "n": "Rokas Urbonas",
+            "c": "LT",
+            "age": 15
+          },
+          "b": {
+            "n": "Ralfs Rubenis",
+            "c": "LV",
+            "age": 15
+          },
+          "w": "Vecākie kadeti · Vīrieši · -57 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "r",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (29-28, 30-27, 30-27)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "C-M-57",
+          "stage": "SF",
+          "r": {
+            "n": "Niks Avotiņš",
+            "c": "LV",
+            "age": 14
+          },
+          "b": {
+            "n": "Mārcis Kalniņš",
+            "c": "LV",
+            "age": 13
+          },
+          "w": "Vecākie kadeti · Vīrieši · -57 kg",
+          "rounds": "3 × 2 min",
+          "res": {
+            "win": "b",
+            "m": "KO",
+            "d": "TKO (tiesnesis aptur cīņu)",
+            "rd": 2,
+            "t": "0:30"
+          }
+        },
+        {
+          "div": "C-M-57",
+          "stage": "F",
+          "r": {
+            "n": "Rokas Urbonas",
+            "c": "LT",
+            "age": 15
+          },
+          "b": {
+            "n": "Mārcis Kalniņš",
+            "c": "LV",
+            "age": 13
+          },
+          "w": "Vecākie kadeti · Vīrieši · -57 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -57 kg",
+          "res": {
+            "win": "b",
+            "m": "DEC",
+            "d": "Vienbalsīgs lēmums (28-29, 27-30, 28-29)",
+            "rd": 3,
+            "t": "2:00"
+          }
+        },
+        {
+          "div": "C-S-52",
+          "stage": "F",
+          "r": {
+            "n": "Sintija Puriņa",
+            "c": "LV",
+            "age": 13
+          },
+          "b": {
+            "n": "Marta Vītola",
+            "c": "LV",
+            "age": 14
+          },
+          "w": "Vecākie kadeti · Sievietes · -52 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -52 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais tiešais)",
+            "rd": 1,
+            "t": "0:18"
+          }
+        },
+        {
+          "div": "V-M-86",
+          "stage": "F",
+          "r": {
+            "n": "Matas Vasiliauskas",
+            "c": "LT",
+            "age": 47
+          },
+          "b": {
+            "n": "Dāvis Zvirbulis",
+            "c": "LV",
+            "age": 52
+          },
+          "w": "Veterāni · Vīrieši · -86 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · -86 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais tiešais)",
+            "rd": 2,
+            "t": "0:43"
+          }
+        },
+        {
+          "div": "V-M-p91",
+          "stage": "F",
+          "r": {
+            "n": "Emīls Zvirbulis",
+            "c": "LV",
+            "age": 41
+          },
+          "b": {
+            "n": "Kristers Eglītis",
+            "c": "LV",
+            "age": 46
+          },
+          "w": "Veterāni · Vīrieši · +91 kg",
+          "rounds": "3 × 2 min",
+          "title": "Čempiona cīņa · +91 kg",
+          "res": {
+            "win": "r",
+            "m": "KO",
+            "d": "KO (labais tiešais)",
+            "rd": 2,
+            "t": "1:21"
+          }
+        }
+      ]
+    }
+  ],
+  "judges": {
+    "bfn14": ["Inese Kalve", "Vytautas Mažeika", "Gatis Riekstiņš"],
+    "zr7": ["Gatis Riekstiņš", "Agnese Brūvere", "Kaspars Zīle"],
+    "dk26": ["Vytautas Mažeika", "Agnese Brūvere", "Tõnu Lepik"],
+    "rk26": ["Tõnu Lepik", "Agnese Brūvere", "Gatis Riekstiņš"],
+    "kgp26": ["Vytautas Mažeika", "Agnese Brūvere", "Rūta Jansone"],
+    "bfn13": ["Agnese Brūvere", "Rūta Jansone", "Inese Kalve"],
+    "zr6": ["Rūta Jansone", "Kaspars Zīle", "Vytautas Mažeika"],
+    "dk25": ["Rūta Jansone", "Vytautas Mažeika", "Agnese Brūvere"]
+  },
+  "scorecards": {
+    "rk26-3": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-4": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "rk26-7": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-8": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "rk26-9": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      }
+    ],
+    "rk26-10": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "rk26-11": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "rk26-12": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "rk26-13": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-14": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "rk26-15": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "rk26-16": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "rk26-20": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "rk26-21": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-22": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "rk26-23": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "rk26-24": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "rk26-25": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "rk26-26": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "rk26-28": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      }
+    ],
+    "rk26-29": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "rk26-30": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "rk26-31": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "rk26-35": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-36": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "rk26-37": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "rk26-38": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-39": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "rk26-40": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "rk26-41": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-42": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "rk26-43": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      }
+    ],
+    "rk26-44": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "rk26-45": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "rk26-46": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "rk26-47": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      }
+    ],
+    "rk26-48": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "rk26-50": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "rk26-54": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "rk26-55": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "rk26-56": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "rk26-57": [
+      {
+        "j": "Tõnu Lepik",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Gatis Riekstiņš",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-0": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [49, 46]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [48, 47]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [49, 46]
+      }
+    ],
+    "kgp26-1": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-2": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      }
+    ],
+    "kgp26-3": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "kgp26-4": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "kgp26-5": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-6": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "kgp26-7": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "kgp26-8": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "kgp26-9": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "kgp26-10": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      }
+    ],
+    "kgp26-11": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "kgp26-12": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-13": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-14": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "kgp26-15": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "kgp26-16": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "kgp26-17": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-18": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-19": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-20": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "kgp26-21": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-22": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-23": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-24": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-25": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-26": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-27": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-28": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-29": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      }
+    ],
+    "kgp26-30": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [18, 20]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      }
+    ],
+    "kgp26-31": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-32": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-33": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-34": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-35": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      }
+    ],
+    "kgp26-36": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "kgp26-37": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-38": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-39": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [20, 18]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [19, 19]
+      }
+    ],
+    "kgp26-40": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      }
+    ],
+    "kgp26-41": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "kgp26-42": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "kgp26-43": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "kgp26-44": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [27, 30]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      }
+    ],
+    "kgp26-45": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "kgp26-46": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "kgp26-47": [
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      }
+    ],
+    "bfn13-0": [
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Inese Kalve",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      }
+    ],
+    "bfn13-1": [
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Inese Kalve",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      }
+    ],
+    "bfn13-2": [
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Inese Kalve",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "bfn13-3": [
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Rūta Jansone",
+        "rounds": [],
+        "tot": [0, 0]
+      },
+      {
+        "j": "Inese Kalve",
+        "rounds": [],
+        "tot": [0, 0]
+      }
+    ],
+    "zr6-0": [
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [98, 92]
+      },
+      {
+        "j": "Kaspars Zīle",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [97, 93]
+      },
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [99, 91]
+      }
+    ],
+    "zr6-1": [
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [76, 76]
+      },
+      {
+        "j": "Kaspars Zīle",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [77, 75]
+      },
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [9, 10],
+          [9, 10],
+          [9, 10],
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [75, 77]
+      }
+    ],
+    "zr6-2": [
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Kaspars Zīle",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [30, 27]
+      },
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "zr6-3": [
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [58, 56]
+      },
+      {
+        "j": "Kaspars Zīle",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [9, 10]
+        ],
+        "tot": [57, 57]
+      },
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [10, 9],
+          [10, 9],
+          [9, 10],
+          [10, 9],
+          [10, 9]
+        ],
+        "tot": [58, 56]
+      }
+    ],
+    "dk25-0": [
+      {
+        "j": "Rūta Jansone",
+        "rounds": [
+          [10, 9],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [29, 28]
+      },
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [
+          [9, 10],
+          [9, 10],
+          [10, 9]
+        ],
+        "tot": [28, 29]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [
+          [10, 9],
+          [10, 9],
+          [9, 10]
+        ],
+        "tot": [29, 28]
+      }
+    ],
+    "dk25-1": [
+      {
+        "j": "Rūta Jansone",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Vytautas Mažeika",
+        "rounds": [[9, 10]],
+        "tot": [9, 10]
+      },
+      {
+        "j": "Agnese Brūvere",
+        "rounds": [[10, 9]],
+        "tot": [10, 9]
+      }
+    ]
+  }
+}

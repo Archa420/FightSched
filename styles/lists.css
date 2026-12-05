@@ -1,0 +1,482 @@
+/* List pages (Sacensības, Cīkstoņi, Komandas, Rezultāti, Favorīti) and the bout, fighter and
+   team pages. Same tokens and parts as home and the event page. */
+
+/* ---------- not found ---------- */
+.nf {
+  padding: 48px 0;
+}
+.nf-home {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- list controls ---------- */
+.controls .chips.sport {
+  flex: 1 1 auto;
+}
+.controls .search {
+  flex: 1 1 320px;
+}
+
+/* ---------- event rows ---------- */
+.evlist {
+  display: grid;
+  box-shadow: var(--shadow);
+}
+.evlist > div:last-child .ev-row {
+  border-bottom: 0;
+}
+
+/* ---------- tables: fighters, teams ---------- */
+.tc {
+  min-width: 0;
+}
+.pc {
+  display: none;
+}
+.ftbl .tbl-head,
+.ftbl .tbl-row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1.1fr) 90px 90px;
+}
+.ttbl .tbl-head,
+.ttbl .tbl-row {
+  grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1.2fr) 80px 90px 70px 90px 0;
+}
+.tbl,
+.hlist {
+  box-shadow: var(--shadow);
+}
+.tbl-row .tc {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.tbl-row .tc.num {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+}
+.tbl-row .tc.on {
+  font-weight: 800;
+  font-size: 20px;
+}
+.ftbl .tbl-row .tbl-r b {
+  font-size: 20px;
+}
+
+/* ---------- Rezultāti groups ---------- */
+.sh {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.rgroup .sec-head {
+  align-items: center;
+}
+.btn.sm svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- history rows ---------- */
+.hlist {
+  display: grid;
+  background: var(--surface);
+}
+.hrow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.hrow:first-child {
+  border-top: 0;
+}
+.hrow:hover {
+  background: var(--surface-hover);
+}
+.out {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 18px;
+}
+.out-U {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.out-Z {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.out-N {
+  background: var(--res-draw);
+  color: var(--ink);
+}
+.hrow-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.hrow-n {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.hrow-main small {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.hrow-d {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* ---------- two columns, sub titles ---------- */
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+.two > .sec {
+  min-width: 0;
+}
+.sub-title {
+  margin: 0 0 12px;
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.form-col {
+  min-width: 0;
+}
+
+/* ---------- win-method bars ---------- */
+.bars {
+  display: grid;
+  gap: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+.bar-row:first-child {
+  border-top: 0;
+}
+.bar-row span:first-child {
+  font-weight: 500;
+}
+.track {
+  display: block;
+  height: 10px;
+  background: var(--track);
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.bar-row b {
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 20px;
+  text-align: right;
+}
+.facts {
+  box-shadow: var(--shadow);
+}
+.facts > div:nth-child(3) {
+  border-left: 0;
+}
+.facts dd {
+  font-size: 17px;
+}
+
+/* ---------- tale of the tape ---------- */
+.tape {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  table-layout: fixed;
+}
+.tape thead th {
+  height: 44px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.tape thead th:first-child,
+.tape td:first-child {
+  text-align: left;
+}
+.tape thead th:last-child,
+.tape td:last-child {
+  text-align: right;
+}
+.tape td,
+.tape tbody th {
+  padding: 13px 20px;
+  border-top: 1px solid var(--line);
+}
+.tape td {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.tape tbody th {
+  text-align: center;
+}
+
+/* ---------- bout header ---------- */
+.bh-tag {
+  margin: 0 0 18px;
+  color: var(--muted-dark);
+}
+.bh-fs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line-dark);
+}
+.bh-side {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  min-width: 0;
+}
+.bh-side.s-b {
+  grid-template-columns: minmax(0, 1fr) 140px;
+}
+.bh-side.s-b .bh-ph {
+  order: 2;
+}
+.bh-side.s-b .bh-txt {
+  justify-items: end;
+  text-align: right;
+}
+.bh-ph {
+  width: 140px;
+  height: 160px;
+}
+.bh-txt {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding-bottom: 18px;
+  min-width: 0;
+}
+.bh-n {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: var(--t-name);
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.bh-side.s-b .bh-n {
+  flex-direction: row-reverse;
+}
+.bh-n a:hover {
+  text-decoration: underline;
+}
+.bh-side.lost .bh-n {
+  color: var(--muted-dark);
+}
+.bh-rec {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--muted-dark);
+}
+.bh-mid {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+}
+.bh-mid .bvs {
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+.bh-mid .mid {
+  min-width: 120px;
+  padding: 8px 14px;
+  background: var(--count-bg);
+  border: 1px solid var(--line-dark);
+}
+.bh-mid .mid small {
+  color: var(--muted-dark);
+}
+.bh-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- fighter header ---------- */
+.phead .ehead-in {
+  padding-right: 220px;
+}
+.phead-ph {
+  position: absolute;
+  right: var(--gut);
+  bottom: -40px;
+  width: 200px;
+  height: 230px;
+}
+.ehead + .wrap > .statband {
+  box-shadow: var(--shadow);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .ftbl .tbl-head,
+  .ftbl .tbl-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) 90px 80px;
+  }
+  .ftbl .tc:nth-child(2),
+  .ftbl .tc:nth-child(4) {
+    display: none;
+  }
+  .ttbl .tbl-head,
+  .ttbl .tbl-row {
+    grid-template-columns: 32px minmax(0, 2fr) 70px 90px 60px 80px 0;
+  }
+  .ttbl .tc:nth-child(3) {
+    display: none;
+  }
+  .bh-side,
+  .bh-side.s-b {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bh-ph {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .tc {
+    display: none;
+  }
+  .pc {
+    display: block;
+  }
+  .tbl-r.pc {
+    display: grid;
+  }
+  .ftbl .tbl-head,
+  .ftbl .tbl-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ttbl .tbl-head,
+  .ttbl .tbl-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+  .ttbl .tbl-head .pc {
+    display: none;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hrow {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 12px 14px;
+  }
+  .out {
+    width: 32px;
+    height: 32px;
+    grid-row: span 2;
+  }
+  .hrow-d {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .hrow-n {
+    font-size: 17px;
+  }
+  .bar-row {
+    grid-template-columns: 110px minmax(0, 1fr) 32px;
+    gap: 10px;
+    padding: 14px;
+  }
+  .tape td,
+  .tape tbody th {
+    padding: 11px 12px;
+  }
+  .tape thead th {
+    padding: 0 12px;
+    font-size: 16px;
+  }
+  .tape td {
+    font-size: 16px;
+  }
+  .tape tbody th {
+    width: 38%;
+  }
+  .bh-fs {
+    gap: 8px;
+  }
+  .bh-n {
+    font-size: 20px;
+  }
+  .bh-mid .bvs {
+    font-size: 22px;
+  }
+  .bh-mid .mid {
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .bh-txt,
+  .bh-mid {
+    padding-bottom: 14px;
+  }
+  .phead .ehead-in {
+    padding-right: var(--gut);
+  }
+  .phead-ph {
+    display: none;
+  }
+  .rgroup .btn {
+    width: 100%;
+  }
+}
+.form-col .sub-title {
+  margin-top: 8px;
+}

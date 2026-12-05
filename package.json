@@ -1,0 +1,43 @@
+{
+  "name": "cinu-kalendars",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "playwright test",
+    "review": "playwright test -c playwright.review.config.ts",
+    "fixtures": "node scripts/extract-fixtures.mjs",
+    "db:seed": "node scripts/seed-from-demo.mjs",
+    "db:test": "supabase test db",
+    "db:snapshot": "docker exec -i supabase_db_cinu-kalendars psql -U postgres -d postgres -Atq -c 'set role anon' -c 'select public_snapshot()::text' > tests/fixtures/db-snapshot.json"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "prettier": "^3.10.1",
+    "supabase": "3.5.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22"
+  }
+}

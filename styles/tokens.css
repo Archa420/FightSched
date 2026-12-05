@@ -1,0 +1,73 @@
+/* Design tokens. Light pages with dark bands; gold is the only accent and is used as a fill
+   (badges, bars, underlines, primary buttons) with --on-accent text. Never gold text on light.
+   Do not add colours here without owner approval. */
+:root {
+  /* surfaces */
+  --page: #f3f3f3;
+  --surface: #ffffff;
+  --surface-hover: #f3f3f3;
+  --ink: #19191e; /* text, black buttons, dark panels and bands */
+  --band: #3f3f3f; /* grey band */
+  --count-bg: #131313; /* countdown box */
+
+  /* text */
+  --text-2: #585b63; /* secondary text */
+  --label: #676767; /* labels */
+  --inactive: #6e6e6e; /* inactive text, losers, undecided slots */
+  --on-dark: #ffffff;
+  --muted-dark: #a4a7ac; /* secondary text on dark only */
+  --icon: #8a8a8a;
+
+  /* lines and fills */
+  --line: #dfdfdf;
+  --line-dark: #3f3f3f;
+  --track: #e6e6e6;
+  --res-draw: #dfdfdf;
+  --sil-light: #cfcfcf;
+  --sil-dark: #3a3a3d;
+
+  /* accent */
+  --accent: #f5c518;
+  --on-accent: #111111;
+
+  /* bars */
+  --bar: 3px;
+  --bar-win: 4px;
+  --diag: 5px;
+
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  /* type: --font-* are set by next/font in app/layout.tsx */
+  --f-head: var(--font-head), "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --f-body:
+    var(--font-body), "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --t-page: 36px;
+  --t-hero: 34px;
+  --t-sec: 24px;
+  --t-name: 18px;
+  --t-nav: 15px;
+  --t-label: 13px;
+  --t-body: 16px;
+
+  /* layout */
+  --w: 1220px;
+  --gut: 16px;
+  --btn-h: 44px;
+  --top-h: 56px;
+  --tab-h: 64px;
+  --promo-h: 0px; /* set by the promo bar while it shows */
+
+  color-scheme: light;
+}
+
+@media (min-width: 761px) {
+  :root {
+    --t-page: 56px;
+    --t-hero: 52px;
+    --t-sec: 32px;
+    --t-name: 28px;
+    --gut: 24px;
+    --top-h: 72px;
+    --tab-h: 0px;
+  }
+}
