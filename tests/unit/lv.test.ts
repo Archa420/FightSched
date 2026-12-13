@@ -8,6 +8,8 @@ import {
   monthLabel,
   plural,
   relDays,
+  rigaInputs,
+  rigaToDate,
   slugify,
   sportAge,
   whenLine,
@@ -128,5 +130,23 @@ describe("sportAge", () => {
   });
   it("uses the Riga year on New Year's Eve night", () => {
     expect(sportAge("2009-06-01", new Date("2026-12-31T22:30:00Z"))).toBe(18);
+  });
+});
+
+describe("rigaToDate / rigaInputs", () => {
+  it("winter: UTC+2", () => {
+    expect(rigaToDate("2026-12-12", "19:00").toISOString()).toBe("2026-12-12T17:00:00.000Z");
+  });
+  it("summer: UTC+3", () => {
+    expect(rigaToDate("2027-07-01", "19:00").toISOString()).toBe("2027-07-01T16:00:00.000Z");
+  });
+  it("the day summer time starts", () => {
+    expect(rigaToDate("2027-03-28", "19:00").toISOString()).toBe("2027-03-28T16:00:00.000Z");
+  });
+  it("round-trips", () => {
+    expect(rigaInputs(rigaToDate("2027-01-24", "18:30"))).toEqual({
+      date: "2027-01-24",
+      time: "18:30",
+    });
   });
 });

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { AuthButton } from "./AuthButton";
 import { NAV, sectionOf } from "./nav";
 
 function useSection() {
@@ -44,6 +45,7 @@ export function TopBarView({ section }: { section: string | null }) {
         <Wordmark current={section === "/"} />
         <nav className="topnav right" aria-label="Rezultāti un favorīti">
           {["/rezultati", "/favoriti"].map(link)}
+          <AuthButton />
         </nav>
       </div>
     </header>
@@ -59,6 +61,7 @@ export function MobileTopBarView({ section }: { section: string | null }) {
   return (
     <header className="mtop">
       <Wordmark current={section === "/"} />
+      <AuthButton />
       <Link
         className="mfav"
         href="/favoriti"

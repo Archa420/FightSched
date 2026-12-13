@@ -16,10 +16,14 @@
     "review": "playwright test -c playwright.review.config.ts",
     "fixtures": "node scripts/extract-fixtures.mjs",
     "db:seed": "node scripts/seed-from-demo.mjs",
+    "db:make-admin": "node scripts/make-admin.mjs",
+    "db:demo-users": "node scripts/demo-users.mjs",
     "db:test": "supabase test db",
     "db:snapshot": "docker exec -i supabase_db_cinu-kalendars psql -U postgres -d postgres -Atq -c 'set role anon' -c 'select public_snapshot()::text' > tests/fixtures/db-snapshot.json"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

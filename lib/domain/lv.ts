@@ -191,3 +191,25 @@ export function ageOn(birthDate: string, on: Date): number {
 export function sportAge(birthDate: string, eventDate: Date): number {
   return rigaParts(eventDate).year - dateParts(birthDate).year;
 }
+
+/** A Riga wall time ("2027-03-28", "19:00") as a moment. Handles summer time. */
+export function rigaToDate(date: string, time: string): Date {
+  const { year, month, day } = dateParts(date);
+  const [h, min] = time.split(":").map(Number);
+  const wall = Date.UTC(year, month, day, h, min);
+  let guess = wall - 2 * 3600e3;
+  for (let i = 0; i < 3; i++) {
+    const p = rigaParts(new Date(guess));
+    guess += wall - Date.UTC(p.year, p.month, p.day, p.hour, p.minute);
+  }
+  return new Date(guess);
+}
+
+/** A moment as Riga date and time inputs: { date: "2027-03-28", time: "19:00" }. */
+export function rigaInputs(at: Date): { date: string; time: string } {
+  const p = rigaParts(at);
+  return {
+    date: `${p.year}-${pad2(p.month + 1)}-${pad2(p.day)}`,
+    time: `${pad2(p.hour)}:${pad2(p.minute)}`,
+  };
+}

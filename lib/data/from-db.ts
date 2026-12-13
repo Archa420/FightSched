@@ -87,6 +87,14 @@ export type DbSnapshot = {
     divisions:
       { code: string; age: string; ageName: string; gender: Gender; weight: string }[] | null;
     bouts: DbBout[];
+    /** Present only when the event has accepted participants. */
+    participants?: {
+      name: string;
+      slug: string | null;
+      country: Country;
+      club: string | null;
+      weight: string | null;
+    }[];
   }[];
 };
 
@@ -209,6 +217,17 @@ export function fromSnapshot(s: DbSnapshot, now: Date = new Date()): Loaded {
       ? {
           divs: e.divisions.map((d) => ({ id: d.code, a: d.age, g: d.gender, label: d.weight })),
           ageNames: Object.fromEntries(e.divisions.map((d) => [d.age, d.ageName])),
+        }
+      : {}),
+    ...(e.participants?.length
+      ? {
+          participants: e.participants.map((p) => ({
+            n: p.name,
+            c: p.country,
+            ...(p.slug && known.has(p.slug) ? { id: p.slug } : {}),
+            ...(p.club ? { club: p.club } : {}),
+            ...(p.weight ? { w: p.weight } : {}),
+          })),
         }
       : {}),
   }));
