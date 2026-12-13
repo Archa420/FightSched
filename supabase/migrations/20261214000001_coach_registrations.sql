@@ -472,28 +472,33 @@ declare
 begin
   if auth.uid() is null or private.is_admin() then return new; end if;
   -- An invite, accepted by its confirmed email, gives an approved role.
-  if tg_table_name = 'memberships' and new.status = 'approved'
-     and private.has_open_invite(new.user_id, new.role, new.organization_id) then
-    return new;
+  -- Nested: PL/pgSQL would read new.user_id even on clubs, which have none.
+  if tg_table_name = 'memberships' then
+    if new.status = 'approved' and private.has_open_invite(new.user_id, new.role, new.organization_id) then
+      return new;
+    end if;
   end if;
   if tg_op = 'INSERT' then
     -- Organizers may add approved clubs to their own organization.
-    if tg_table_name = 'clubs' and new.organization_id = any (private.org_ids('organizer')) then
-      return new;
+    if tg_table_name = 'clubs' then
+      if new.organization_id = any (private.org_ids('organizer')) then return new; end if;
     end if;
     new.status := 'pending';
     return new;
   end if;
-  if tg_table_name = 'memberships' and old.role = 'coach'
-     and old.organization_id = any (private.org_ids('organizer')) then
-    if (to_jsonb(new) - keep) is distinct from (to_jsonb(old) - keep) then
-      raise exception 'Federācija var mainīt tikai trenera statusu' using errcode = '42501';
+  if tg_table_name = 'memberships' then
+    if old.role = 'coach' and old.organization_id = any (private.org_ids('organizer')) then
+      if (to_jsonb(new) - keep) is distinct from (to_jsonb(old) - keep) then
+        raise exception 'Federācija var mainīt tikai trenera statusu' using errcode = '42501';
+      end if;
+      return new;
     end if;
-    return new;
   end if;
-  if tg_table_name = 'clubs' and old.organization_id = any (private.org_ids('organizer'))
-     and new.organization_id is not distinct from old.organization_id then
-    return new;
+  if tg_table_name = 'clubs' then
+    if old.organization_id = any (private.org_ids('organizer'))
+       and new.organization_id is not distinct from old.organization_id then
+      return new;
+    end if;
   end if;
   if new.status is distinct from old.status then
     raise exception 'Statusu var mainīt tikai administrators' using errcode = '42501';

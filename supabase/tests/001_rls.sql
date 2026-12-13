@@ -52,7 +52,7 @@ values ('bfn-nakotne', 'Nākotnes vakars', 'mma', 'fight_night', now() + interva
 /* ---------- anon: the public site ---------- */
 
 set local role anon;
-select is((select count(*)::int from events), 8, 'anon: sees the 8 public events, not the draft');
+select is((select count(*)::int from events), 9, 'anon: sees the 8 demo events and the open test event, not the draft');
 select is((select count(*)::int from v_fighters_public), 16, 'anon: sees the 16 approved fighters, not the pending one');
 select throws_ok($$ select birth_date from fighters $$, '42501', null, 'anon: birth_date is not readable');
 select is((select count(*)::int from v_fighter_records), 16, 'anon: records are public');
