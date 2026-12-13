@@ -71,14 +71,14 @@ test("coach adds a fighter, registers with a warning; the federation declines wi
   await expect(page.locator(".adm-warn")).toContainText("Svars 80 kg pārsniedz limitu 71 kg");
   await page.getByRole("button", { name: "Pieteikt" }).click();
   await expect(page).toHaveURL(/\/admin\/pieteikumi\?zina=pieteikts/);
-  const reg = page.locator(".adm-row", { hasText: name });
+  const reg = page.locator(".adm-row", { hasText: name }).filter({ hasText: "Daugavas kauss" });
   await expect(reg).toContainText("Gaida");
   await logout(page);
 
   // Federation: the registration waits, with the warning; decline it with a reason.
   await login(page, "federacija@demo.lv");
   await expect(page).toHaveURL(/\/admin$/);
-  const pending = page.locator(".adm-row", { hasText: name });
+  const pending = page.locator(".adm-row", { hasText: name }).filter({ hasText: "Daugavas kauss" });
   await expect(pending).toContainText("Svars 80 kg pārsniedz limitu 71 kg");
   await expect(pending).toContainText("Daugavas kauss");
   await pending.getByRole("button", { name: "Noraidīt" }).click();
@@ -91,7 +91,7 @@ test("coach adds a fighter, registers with a warning; the federation declines wi
   // Coach: sees the decision and the reason.
   await login(page, "treneris@demo.lv");
   await page.goto("/admin/pieteikumi");
-  const done = page.locator(".adm-row", { hasText: name });
+  const done = page.locator(".adm-row", { hasText: name }).filter({ hasText: "Daugavas kauss" });
   await expect(done).toContainText("Noraidīts");
   await expect(done).toContainText("Svars neatbilst kategorijai");
 });
