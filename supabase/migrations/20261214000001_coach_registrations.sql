@@ -617,7 +617,7 @@ drop policy "own club, event editors, admin" on public.registrations;
 drop policy "coach registers own fighter" on public.registrations;
 drop policy "own club or event editors" on public.registrations;
 
-create policy "own, or event editors" on public.registrations for select to authenticated
+create policy "own, or event editors read" on public.registrations for select to authenticated
   using (coach_user_id = (select auth.uid()) or private.can_edit_event(event_id));
 create policy "coach registers own fighter" on public.registrations for insert to authenticated
   with check (
@@ -631,7 +631,7 @@ create policy "coach registers own fighter" on public.registrations for insert t
       and private.event_is_public(event_id)
     )
   );
-create policy "own, or event editors" on public.registrations for update to authenticated
+create policy "own, or event editors update" on public.registrations for update to authenticated
   using (coach_user_id = (select auth.uid()) or private.can_edit_event(event_id))
   with check (coach_user_id = (select auth.uid()) or private.can_edit_event(event_id));
 
