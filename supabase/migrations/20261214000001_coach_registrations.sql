@@ -154,9 +154,12 @@ create table public.fighter_weight_classes (
 );
 create index fighter_weight_classes_class_idx on public.fighter_weight_classes (weight_class_id);
 
-/** A weight class must be of the fighter's sport. */
+/**
+ * A weight class must be of the fighter's sport. Security definer: it must see the fighter even
+ * when the caller can't, so row level security (not this check) answers someone else's insert.
+ */
 create function private.check_fighter_weight_class() returns trigger
-language plpgsql set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 begin
   if not exists (
     select 1 from public.fighters f join public.weight_classes wc on wc.sport = f.sport

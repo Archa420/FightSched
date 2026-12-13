@@ -134,6 +134,7 @@ select lives_ok(
   'coach: adds a new club to their federation');
 select is((select status::text from clubs where name = 'Annas Cīņu Klubs'), 'pending', 'coach: the new club waits for the federation');
 select is((select slug from clubs where name = 'Annas Cīņu Klubs'), 'annas-cinu-klubs', 'coach: the club gets a slug');
+insert into clubs (name, organization_id) values ('Rezerves klubs', '00000000-0000-0000-0000-00000000f001');
 select throws_ok(
   $$ insert into clubs (name, organization_id) values ('Svešais', '00000000-0000-0000-0000-00000000f002') $$,
   '42501', null, 'coach: cannot add clubs to another federation');
@@ -253,7 +254,10 @@ select is((select status::text from fighters where slug = 'janis-berzins'), 'app
 select ok((select decided_by = auth.uid() from registrations limit 1), 'accept: records who decided');
 select throws_ok($$ select decide_registration((select id from registrations limit 1), false, 'Par vēlu') $$, '22023', null,
   'federation: a decided registration stays decided');
-select lives_ok($$ select decide_club(id, true) from clubs where name = 'Annas Cīņu Klubs' $$, 'federation: approves the coach''s club');
+select is((select status::text from clubs where name = 'Annas Cīņu Klubs'), 'approved',
+  'accept: the fighter''s new club is approved too, so the fighter shows publicly');
+select lives_ok($$ select decide_club(id, true) from clubs where name = 'Rezerves klubs' $$, 'federation: approves a coach''s club');
+select is((select status::text from clubs where name = 'Rezerves klubs'), 'approved', 'federation: the club is approved');
 reset role;
 
 set local role anon;
