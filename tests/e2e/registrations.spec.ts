@@ -56,7 +56,10 @@ test("coach adds a fighter, registers with a warning; the federation declines wi
   await page.locator("input[name=weight_kg]").fill("80");
   await page.getByLabel("71 kg").check();
   await page.getByRole("button", { name: "Pievienot cīkstoni" }).click();
-  await expect(page).toHaveURL(/\/admin\/cikstoni$/);
+  await page.waitForURL(/\/admin\/cikstoni$/, { timeout: 15_000 }).catch(async () => {
+    const err = await page.locator(".adm-err").allTextContents();
+    throw new Error(`Fighter not saved: ${err.join(" ") || "(no message)"}`);
+  });
   const row = page.locator(".adm-row", { hasText: name });
   await expect(row).toContainText("nav publisks");
 
