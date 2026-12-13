@@ -148,6 +148,12 @@ select is((select full_name from fighters where slug = 'janis-berzins'), 'Jānis
 select is((select status::text || '/' || prior_w || '/' || coach_name from fighters where slug = 'janis-berzins'),
   'pending/0/Anna Trenere', 'coach: not public, record starts at zero, coach name from the profile');
 select ok((select age from v_fighters_public where slug = 'janis-berzins') is null, 'coach: a pending fighter is not in the public view');
+-- What the panel does: insert and read the new row back in one statement.
+select lives_ok(
+  $$ insert into fighters (first_name, last_name, full_name, birth_date, gender, club_id, sport)
+     values ('Pēteris', 'Atpakaļ', '-', '2001-02-03', 'M', (select id from clubs where name = 'Annas Cīņu Klubs'), 'mma')
+     returning id, status $$,
+  'coach: insert ... returning sees the new pending fighter');
 
 select lives_ok(
   $$ insert into fighter_weight_classes (fighter_id, weight_class_id)
