@@ -17,3 +17,24 @@ export const SPORT_OPTS = [
   ["boks", "Bokss"],
   ["kik", "Kikbokss"],
 ] as const;
+
+/** Registration status (reg_status in the database). */
+export type RegStatus = "pending" | "accepted" | "declined" | "withdrawn";
+export const REG_STATUS: Record<RegStatus, string> = {
+  pending: "Gaida",
+  accepted: "Apstiprināts",
+  declined: "Noraidīts",
+  withdrawn: "Atsaukts",
+};
+
+/** Account and club approval (approval in the database). */
+export type Approval = "pending" | "approved" | "rejected";
+export const APPROVAL: Record<Approval, string> = {
+  pending: "Gaida apstiprinājumu",
+  approved: "Apstiprināts",
+  rejected: "Noraidīts",
+};
+
+/** Fighter level (fighter_level in the database). */
+export type FighterLevel = "amateur" | "pro";
+export const LEVEL: Record<FighterLevel, string> = { amateur: "Amatieris", pro: "Profesionālis" };

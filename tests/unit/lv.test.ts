@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ageOn,
   countdown,
   daysUntil,
   fmtDate,
@@ -8,6 +9,7 @@ import {
   plural,
   relDays,
   slugify,
+  sportAge,
   whenLine,
 } from "@/lib/domain/lv";
 
@@ -96,5 +98,35 @@ describe("slugify", () => {
     expect(slugify("Mārtiņš Ozols")).toBe("martins-ozols");
     expect(slugify("Tērauds MMA")).toBe("terauds-mma");
     expect(slugify("Karl Põder")).toBe("karl-poder");
+  });
+});
+
+// The same cases as supabase/tests/004_coach_registrations.sql: the two must agree.
+describe("ageOn", () => {
+  it.each([
+    ["2000-12-14", "2026-12-14T12:00:00Z", 26, "birthday today counts"],
+    ["2000-12-15", "2026-12-14T12:00:00Z", 25, "birthday tomorrow does not"],
+    ["2008-02-29", "2026-02-28T12:00:00Z", 17, "29 February, not yet in a common year"],
+    ["2008-02-29", "2026-03-01T12:00:00Z", 18, "29 February, from 1 March in a common year"],
+    [
+      "2000-12-14",
+      "2026-12-13T22:30:00Z",
+      26,
+      "past midnight in Riga while UTC is still the day before",
+    ],
+  ])("%s on %s → %i (%s)", (birth, on, expected) => {
+    expect(ageOn(birth, new Date(on))).toBe(expected);
+  });
+});
+
+describe("sportAge", () => {
+  it("moves up on 1 January", () => {
+    expect(sportAge("2009-12-31", new Date("2027-01-01T10:00:00Z"))).toBe(18);
+  });
+  it("is the same for the whole year", () => {
+    expect(sportAge("2009-01-01", new Date("2026-12-31T10:00:00Z"))).toBe(17);
+  });
+  it("uses the Riga year on New Year's Eve night", () => {
+    expect(sportAge("2009-06-01", new Date("2026-12-31T22:30:00Z"))).toBe(18);
   });
 });

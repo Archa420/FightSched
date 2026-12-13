@@ -163,3 +163,31 @@ export const slugify = (text: string): string =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/*
+ * Age. Never stored: always computed from the birth date when shown. The database has the same
+ * two functions (private.age_on, private.sport_age); tests/unit/lv.test.ts and
+ * supabase/tests/004_coach_registrations.sql check the same cases.
+ */
+
+/** "2008-02-29" → its parts. Birth dates are calendar dates, not moments, so no time zone. */
+function dateParts(iso: string): { year: number; month: number; day: number } {
+  const [year, month, day] = iso.split("-").map(Number);
+  return { year, month: month - 1, day };
+}
+
+/**
+ * Age in whole years on the Riga calendar day of `on`. Someone born on 29 February turns a year
+ * older on 1 March in a common year, as Postgres age() counts it.
+ */
+export function ageOn(birthDate: string, on: Date): number {
+  const b = dateParts(birthDate);
+  const t = rigaParts(on);
+  const hadBirthday = t.month > b.month || (t.month === b.month && t.day >= b.day);
+  return t.year - b.year - (hadBirthday ? 0 : 1);
+}
+
+/** Sport age for age groups: the event's year in Riga minus the birth year. */
+export function sportAge(birthDate: string, eventDate: Date): number {
+  return rigaParts(eventDate).year - dateParts(birthDate).year;
+}
