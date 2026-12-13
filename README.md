@@ -39,3 +39,29 @@ pnpm db:test                    # pgTAP: RLS per role, scoring rules, demo purge
 - `tests/fixtures/db-snapshot.json` proves the database gives the pages exactly what the demo file
   does. After changing the snapshot or the seed: `pnpm db:seed --date 2026-12-03`, reset, then
   `pnpm db:snapshot`.
+
+## Login, coaches and federations
+
+Coaches sign up at `/registreties`, pick their federation and wait for it to approve them. They
+add their own fighters (`/admin/cikstoni`) and register them for events or for one corner of a
+bout (`/admin/pieteikumi`). The event's federation accepts or declines (`/admin`, "Gaida
+apstiprinājumu"); declining needs a reason the coach sees. Accepted fighters become public and
+show under "Dalībnieki" on the event page, or in their bout's corner.
+
+- Roles: super-admin (`admin`), federation admin (`organizer` of an organization of kind
+  `federation`), coach (`coach`, belongs to a federation). Row level security enforces them; the
+  panel only hides what a role can't use.
+- Federation admins are never self-registered: the super-admin creates the federation at
+  `/admin/federacijas` and invites the admin's email. The invite becomes the role once that email
+  is confirmed, so **email confirmation must be on in production** (Auth → Email).
+- Age is never stored. `ageOn` / `sportAge` in `lib/domain/lv.ts` and `private.age_on` /
+  `private.sport_age` in SQL compute it, tested on the same cases. Age groups use the sport age:
+  the event's year minus the birth year.
+
+```sh
+pnpm exec supabase db reset     # migrations + demo data
+pnpm db:demo-users              # admin@, federacija@, treneris@, jauns@demo.lv — password demo-parole
+pnpm db:make-admin you@example.com   # make your own (signed-up) account the super-admin
+```
+
+Both scripts use `SUPABASE_SECRET_KEY` from `.env.local` and are for your machine only.

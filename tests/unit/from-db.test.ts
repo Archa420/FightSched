@@ -43,3 +43,29 @@ describe("live clock", () => {
     ]);
   });
 });
+
+describe("participants", () => {
+  it("are left out when an event has none (the demo snapshot stays as it was)", () => {
+    expect(db.events.every((e) => !("participants" in e))).toBe(true);
+  });
+
+  it("link only fighters that are public", () => {
+    const s = structuredClone(snapshot) as unknown as DbSnapshot;
+    const ev = s.events.find((e) => e.slug === "zr7")!;
+    ev.participants = [
+      {
+        name: "Mārtiņš Ozols",
+        slug: "ozols",
+        country: "LV",
+        club: "Tērauds MMA",
+        weight: "Vieglā",
+      },
+      { name: "Nav publisks", slug: "nav-publisks", country: "LT", club: null, weight: null },
+    ];
+    const out = fromSnapshot(s, NOW).events.find((e) => e.id === "zr7")!;
+    expect(out.participants).toEqual([
+      { n: "Mārtiņš Ozols", c: "LV", id: "ozols", club: "Tērauds MMA", w: "Vieglā" },
+      { n: "Nav publisks", c: "LT" },
+    ]);
+  });
+});

@@ -1,0 +1,374 @@
+/* Panel and auth pages. Tokens from tokens.css only: no new colours. Warnings carry a gold bar
+   (the accent as a fill), errors an ink bar and bold text. Square corners, 1–2px lines. */
+
+/* ---------- shell ---------- */
+.adm-top {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.adm-top-in {
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  min-height: 60px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.adm-top .wordmark {
+  color: var(--on-dark);
+}
+.adm-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: var(--t-nav);
+  text-transform: uppercase;
+}
+.adm-nav a {
+  padding: 6px 0;
+  border-bottom: var(--bar) solid transparent;
+  color: var(--muted-dark);
+}
+.adm-nav a:hover,
+.adm-nav a[aria-current="page"] {
+  color: var(--on-dark);
+  border-bottom-color: var(--accent);
+}
+.adm-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted-dark);
+  font-size: 14px;
+}
+.adm-user button {
+  background: none;
+  border: 0;
+  color: var(--on-dark);
+  font-family: var(--f-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.adm-main {
+  padding-bottom: 96px;
+}
+.adm-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin: 32px 0 20px;
+}
+.adm-head h1 {
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: var(--t-page);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.adm-head .actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.adm-h2 {
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin: 32px 0 12px;
+}
+
+/* ---------- cards, lists ---------- */
+.adm-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.adm-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.adm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+.adm-row:first-child {
+  border-top: 0;
+}
+.adm-row .main {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.adm-row .name {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.adm-row .meta {
+  color: var(--text-2);
+  font-size: 14px;
+  margin-top: 2px;
+}
+.adm-row .acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.adm-empty {
+  padding: 28px 16px;
+  color: var(--text-2);
+}
+.adm-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+}
+.adm-badge.pending {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.adm-badge.accepted,
+.adm-badge.approved {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.adm-badge.declined,
+.adm-badge.rejected,
+.adm-badge.withdrawn {
+  color: var(--inactive);
+  border-color: var(--line);
+}
+.adm-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.btn.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+/* ---------- messages ---------- */
+.adm-warn,
+.adm-err,
+.adm-ok {
+  padding: 10px 14px;
+  font-size: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.adm-warn {
+  border-left: var(--bar-win) solid var(--accent);
+}
+.adm-err {
+  border-left: var(--bar-win) solid var(--ink);
+  font-weight: 500;
+}
+.adm-ok {
+  border-left: var(--bar-win) solid var(--ink);
+}
+.adm-warn ul,
+.adm-err ul {
+  margin: 4px 0 0 18px;
+  list-style: disc;
+}
+.adm-msgs {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* ---------- forms ---------- */
+.adm-form {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+}
+.adm-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field > span,
+.field legend {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: var(--t-body);
+}
+.field textarea {
+  min-height: 80px;
+}
+.field small {
+  color: var(--text-2);
+  font-size: 13px;
+}
+fieldset.field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+.check:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 calc(-1 * var(--bar)) 0 var(--accent);
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+.adm-form .row-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.adm-inline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.adm-inline input {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+.adm-steps {
+  counter-reset: step;
+  display: grid;
+  gap: 18px;
+}
+
+/* ---------- auth pages ---------- */
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: start center;
+  padding: 48px var(--gut) 64px;
+  background: var(--page);
+}
+.auth-box {
+  width: 100%;
+  max-width: 460px;
+}
+.auth-box .wordmark {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+.auth-box h1 {
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: var(--t-page);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.auth-box .lead {
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+.auth-links {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+.auth-links a {
+  text-decoration: underline;
+}
+
+/* ---------- public header: login link ---------- */
+.auth-link {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: var(--t-nav);
+  text-transform: uppercase;
+}
+.mtop .auth-link {
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 15px;
+}
+
+/* ---------- public event page: participants ---------- */
+.parts {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.parts li {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.parts li:first-child {
+  border-top: 0;
+}
+.parts .pn {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 19px;
+  flex: 1 1 200px;
+}
+.parts .pc,
+.parts .pw {
+  color: var(--text-2);
+  font-size: 15px;
+}
