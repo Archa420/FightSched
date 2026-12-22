@@ -481,12 +481,12 @@ export type AdminBout = {
 /** An event's bouts in order, with corners, judges, result and cards. Staff see drafts too. */
 export async function eventBouts(eventId: string): Promise<AdminBout[]> {
   const sb = await supabaseServer();
-  const { data } = await sb
+  const { data, error } = await sb
     .from("bouts")
     .select(
       `id, position, weight_class_id, weight_label, rounds, round_minutes, title, is_main_event, note,
        status, current_round, round_started_at, clock_paused_ms, stage,
-       corners:bout_corners(corner, fighter_id, entrant_name, entrant_country, slot_label,
+       corners:bout_corners!bout_corners_bout_id_fkey(corner, fighter_id, entrant_name, entrant_country, slot_label,
          fighter:fighters(full_name, slug, country)),
        judges:judge_assignments(seat, official:officials(id, full_name)),
        result:results(winner, method, detail, round, time),
@@ -495,6 +495,8 @@ export async function eventBouts(eventId: string): Promise<AdminBout[]> {
     )
     .eq("event_id", eventId)
     .order("position");
+  // An embedding mistake comes back as an error, not as rows: say so instead of an empty card.
+  if (error) throw new Error(`eventBouts: ${error.message}`);
   return ((data ?? []) as unknown as AdminBout[]).map((b) => ({
     ...b,
     round_minutes: Number(b.round_minutes),
