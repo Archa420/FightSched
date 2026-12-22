@@ -166,10 +166,16 @@ test("the moderator scores three rounds on a phone; the public page follows with
       .getByRole("button", { name: `Sākt ${r}. raundu` })
       .click();
     await page.locator(".live-row.is-live").getByRole("button", { name: "Beigt raundu" }).click();
+    // The round has ended on the server once the button is gone.
+    await expect(
+      page.locator(".live-row.is-live").getByRole("button", { name: "Beigt raundu" }),
+    ).toHaveCount(0);
     await page
       .locator(".live-row.is-live")
       .getByRole("link", { name: /Vērtēt raundus|Punkti un lēmums/ })
       .click();
+    // Wait for the scoring screen: all three judges' rows.
+    await expect(page.locator(".judge-row")).toHaveCount(3);
     for (const row of await page.locator(".judge-row").all()) {
       await row.getByRole("button", { name: /sarkanais 10, zilais 9/ }).click();
     }
@@ -208,8 +214,11 @@ test("the moderator scores three rounds on a phone; the public page follows with
   for (const r of [1, 2]) {
     await last.getByRole("button", { name: `Sākt ${r}. raundu` }).click();
     await last.getByRole("button", { name: "Beigt raundu" }).click();
+    await expect(last.getByRole("button", { name: "Beigt raundu" })).toHaveCount(0);
   }
   await last.getByRole("link", { name: "Vērtēt raundus" }).click();
+  // Go offline only once the scoring screen has loaded.
+  await expect(page.locator(".judge-row")).toHaveCount(3);
   await ctx.setOffline(true);
   for (const r of [1, 2]) {
     await page.getByRole("tab", { name: new RegExp(`^${r}\\. raunds`) }).click();
