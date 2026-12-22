@@ -12,12 +12,14 @@ const hrefs = (page: Page, sel: string) =>
 test.describe("home", () => {
   test("shows the prototype's lists in order", async ({ page }) => {
     await page.goto("/");
-    // hero = the next main event, matchup links to its main bout
-    await expect(page.locator(".hero-m a")).toHaveAttribute(
-      "href",
+    // main bout = the next main event; both names link to its main bout, and they are the one h1
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await hrefs(page, "h1.mainb-names a")).toEqual([
       `/sacensibas/${fixtures.home.hero}/0`,
-    );
-    expect(await hrefs(page, ".car-track .ev-a")).toEqual(
+      `/sacensibas/${fixtures.home.hero}/0`,
+    ]);
+    await expect(page.locator(".mainb-t .rec td")).toHaveCount(2);
+    expect(await hrefs(page, ".ag .ag-a")).toEqual(
       fixtures.home.upcoming.map((id) => `/sacensibas/${id}`),
     );
     expect(await hrefs(page, ".rcs .rc")).toEqual(
@@ -26,10 +28,10 @@ test.describe("home", () => {
     expect(await hrefs(page, ".topf-row")).toEqual(
       fixtures.home.topFighters.map((f) => `/cikstoni/${f.id}`),
     );
-    await expect(page.locator(".topf-row .num:not(.rank)")).toHaveText(
+    await expect(page.locator(".topf-row .big")).toHaveText(
       fixtures.home.topFighters.map((f) => f.rec),
     );
-    expect(await hrefs(page, ".board .tbl-row")).toEqual(
+    expect(await hrefs(page, ".team-row")).toEqual(
       fixtures.home.topClubs.map((c) => `/komandas/${c.id}`),
     );
   });
@@ -46,7 +48,7 @@ test.describe("home", () => {
   test("countdown ticks without moving anything", async ({ page }) => {
     await page.clock.install({ time: new Date(DEMO_NOW) });
     await page.goto("/");
-    const box = page.locator(".band .count");
+    const box = page.locator(".mainb .count");
     const secs = box.locator(".cu b").nth(3);
     const before = await box.boundingBox();
     const t0 = await secs.textContent();
@@ -58,7 +60,7 @@ test.describe("home", () => {
 
   test("save survives a reload, in the prototype's storage shape", async ({ page }) => {
     await page.goto("/");
-    const save = page.locator(".hero-cta .fav");
+    const save = page.locator(".mainb .fav");
     await expect(save).toHaveText("Saglabāt");
     await save.click();
     await expect(save).toHaveText("Saglabāts");
@@ -68,10 +70,63 @@ test.describe("home", () => {
       e: ["bfn14"],
     });
     await page.reload();
-    await expect(page.locator(".hero-cta .fav")).toHaveText("Saglabāts");
+    await expect(page.locator(".mainb .fav")).toHaveText("Saglabāts");
     // the same event's star on other pages agrees
     await page.goto("/sacensibas/bfn14");
     await expect(page.locator(".ehead .fav")).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+test.describe("sport cards", () => {
+  const SPORTS = ["Bokss", "MMA", "Kikbokss"] as const;
+  const cardOf = (page: Page, name: string) =>
+    page
+      .locator(".sc")
+      .filter({ has: page.locator(".sc-n", { hasText: new RegExp(`^${name}$`) }) });
+
+  test("all three photos and names are in the first screen at 1366 × 900", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto("/");
+    for (const name of SPORTS) {
+      const card = cardOf(page, name);
+      await expect(card.locator(".sc-n")).toBeInViewport();
+      await expect(card.locator(".sc-pic img")).toBeInViewport();
+      // alt is empty: the sport's name is right next to the photo
+      await expect(card.locator(".sc-pic img")).toHaveAttribute("alt", "");
+      await expect(card.locator(".sc-ft")).toHaveText(/^Gaidāmās: \d+ • Cīkstoņi: \d+$/);
+    }
+  });
+
+  for (const name of SPORTS) {
+    test(`${name} opens Sacensības filtered to ${name}`, async ({ page }) => {
+      await page.goto("/");
+      await cardOf(page, name).click();
+      await expect(page).toHaveURL("/sacensibas");
+      const group = page.getByRole("group", { name: "Sporta veids" });
+      await expect(group.getByRole("button", { name, exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(page.getByRole("button", { name: "Gaidāmās" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      const sports = await page.locator(".ev .ev-st .label").allTextContents();
+      expect(sports.length).toBeGreaterThan(0);
+      expect(new Set(sports)).toEqual(new Set([name]));
+    });
+  }
+
+  test("a card opens with the keyboard", async ({ page }) => {
+    await page.goto("/");
+    const card = cardOf(page, "MMA");
+    await card.focus();
+    await expect(card).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/sacensibas");
+    await expect(
+      page.getByRole("group", { name: "Sporta veids" }).getByRole("button", { name: "MMA" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });
 

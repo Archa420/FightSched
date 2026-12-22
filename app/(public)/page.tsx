@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { getData } from "@/lib/data/source";
 import { LiveRefresh } from "@/components/live/LiveRefresh";
-import { EventBand, Hero, LiveStrip, TeamsBoard, TopFighters } from "@/components/home/Home";
-import { Carousel } from "@/components/home/Carousel";
-import { EventCard } from "@/components/events/EventCard";
+import { LiveStrip, MainBout, TeamsBoard, TopFighters, UpcomingList } from "@/components/home/Home";
+import { SportCards } from "@/components/home/SportCards";
+import { Belt } from "@/components/shell/Shell";
 import { ResultCard } from "@/components/results/ResultCard";
 import { Empty, SectionHead } from "@/components/ui/Bits";
 
@@ -32,56 +32,47 @@ async function Home() {
         <LiveRefresh slugs={today.map((e) => e.id)} live={today.some(d.isLive)} />
       )}
 
+      <SportCards d={d} />
+
       {he ? (
-        <div className="wrap lead">
-          <Hero d={d} e={he} />
-          <TopFighters d={d} />
-        </div>
+        <>
+          <Belt />
+          <MainBout d={d} e={he} />
+        </>
       ) : (
         <div className="wrap">
           <h1 className="title">Cīņu kalendārs</h1>
         </div>
       )}
 
-      {he ? <EventBand d={d} e={he} /> : null}
-
-      <section className="greyband" aria-labelledby="up-t">
-        <div className="wrap">
-          <SectionHead
-            title="Tuvākās sacensības"
-            id="up-t"
-            href="/sacensibas"
-            more="Visas sacensības"
-          />
-          {up.length ? (
-            <Carousel label="Tuvākās sacensības">
-              {up.map((e) => (
-                <div role="listitem" className="car-item" key={e.id}>
-                  <EventCard d={d} e={e} layout="card" />
-                </div>
-              ))}
-            </Carousel>
-          ) : (
-            <Empty>Nav gaidāmu sacensību</Empty>
-          )}
-        </div>
+      <section className="wrap home-sec" aria-labelledby="up-t">
+        <SectionHead
+          title="Tuvākās sacensības"
+          id="up-t"
+          href="/sacensibas"
+          more="Visas sacensības"
+        />
+        {up.length ? <UpcomingList d={d} events={up} /> : <Empty>Nav gaidāmu sacensību</Empty>}
       </section>
 
-      <section className="wrap sec" aria-labelledby="res-t">
+      <section className="wrap home-sec" aria-labelledby="res-t">
         <SectionHead
           title="Jaunākie rezultāti"
           id="res-t"
           href="/rezultati"
           more="Visi rezultāti"
         />
-        <div className="rcs">
+        <div className="rcs rcs-2">
           {d.latestResults().map((x) => (
             <ResultCard key={`${x.e.id}-${x.i}`} d={d} x={x} />
           ))}
         </div>
       </section>
 
-      <TeamsBoard d={d} />
+      <div className="wrap home-sec duo">
+        <TopFighters d={d} />
+        <TeamsBoard d={d} />
+      </div>
     </>
   );
 }

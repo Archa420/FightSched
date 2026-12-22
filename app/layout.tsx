@@ -5,6 +5,7 @@ import "@/styles/base.css";
 import "@/styles/components.css";
 import "@/styles/shell.css";
 import "@/styles/pages.css";
+import "@/styles/home.css";
 import "@/styles/event.css";
 import "@/styles/lists.css";
 import "@/styles/admin.css";

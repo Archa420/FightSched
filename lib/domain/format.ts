@@ -50,6 +50,13 @@ export const whenLine = (e: Ev): string => {
   const p = parts(e.date);
   return `${cap(WEEKDAYS[p.wd])}, ${p.d}. ${MONTHS_FULL[p.m]} • ${timeOf(e)}`;
 };
+/** "12. decembris, 19:00" (sport cards) */
+export const dateTime = (e: Ev): string => {
+  const p = parts(e.date);
+  return `${p.d}. ${MONTHS_FULL[p.m]}, ${timeOf(e)}`;
+};
+/** "Sestdiena, 12. decembris, 19:00" (main bout block) */
+export const whenFull = (e: Ev): string => `${cap(WEEKDAYS[parts(e.date).wd])}, ${dateTime(e)}`;
 /** "Sestdiena, 19:00" (agenda rows) */
 export const dayTime = (e: Ev): string => `${cap(WEEKDAYS[parts(e.date).wd])}, ${timeOf(e)}`;
 /** Date block: day number and short month. */

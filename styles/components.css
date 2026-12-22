@@ -45,26 +45,25 @@
 .more {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  flex: none;
   font-family: var(--f-head);
-  font-weight: 700;
-  font-size: var(--t-nav);
+  font-weight: 600;
+  font-size: var(--t-body);
   color: var(--ink);
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 2px;
+  white-space: nowrap;
 }
 .more svg {
   width: 16px;
   height: 16px;
 }
 .more:hover {
-  border-bottom-color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 .dark .more {
   color: var(--on-dark);
-}
-.dark .more:hover {
-  border-bottom-color: var(--on-dark);
 }
 .empty {
   color: var(--text-2);
