@@ -46,16 +46,23 @@ export function ModeratorScoring({ eventId, bout }: { eventId: string; bout: Adm
   const [picked, setPicked] = useState<Record<string, [number, number]>>({});
   const [more, setMore] = useState(false);
 
-  // Picks for the chosen round: what the server has, else nothing yet.
+  // Picks for the chosen round: what the server has, else nothing yet. Reset only when the round
+  // or that round's cards on the server change, not on every refresh of the page's data, so a
+  // pick made meanwhile is never lost.
+  const serverKey = bout.cards
+    .filter((c) => c.round === round)
+    .map((c) => `${c.official_id}:${c.red}-${c.blue}`)
+    .sort()
+    .join(",");
   useEffect(() => {
     const p: Record<string, [number, number]> = {};
     for (const c of bout.cards) if (c.round === round) p[c.official_id] = [c.red, c.blue];
     const queued = q.queue.find((x) => x.round === round);
     for (const c of queued?.cards ?? []) p[c.official_id] = [c.red, c.blue];
     Promise.resolve().then(() => setPicked(p));
-    // Only when the round or the server's cards change; the queue is read once here.
+    // Only when the round or its server cards change; the queue is read once here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [round, bout.cards]);
+  }, [round, serverKey]);
 
   const complete = judges.length > 0 && judges.every((j) => picked[j.official!.id]);
   const red = cornerName(bout.corners.find((c) => c.corner === "red"));

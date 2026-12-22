@@ -5,7 +5,7 @@
  *
  * Runs in the "db-writes" project, after the specs that compare pages with the fixtures.
  */
-import { devices, expect, test, type Browser, type Page } from "@playwright/test";
+import { devices, expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 
 test.skip(!process.env.E2E_AUTH, "needs a local Supabase with demo users (E2E_AUTH=1)");
 test.describe.configure({ mode: "serial" });
@@ -34,6 +34,14 @@ async function phone(browser: Browser) {
     viewport: { width: 390, height: 844 },
   });
   return { ctx, page: await ctx.newPage() };
+}
+
+/** Press a score button until the page has it (a click before hydration does nothing). */
+async function pick(button: Locator) {
+  await expect(async () => {
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true", { timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
 }
 
 /** A guest in a corner of the open bout form. */
@@ -177,7 +185,7 @@ test("the moderator scores three rounds on a phone; the public page follows with
     // Wait for the scoring screen: all three judges' rows.
     await expect(page.locator(".judge-row")).toHaveCount(3);
     for (const row of await page.locator(".judge-row").all()) {
-      await row.getByRole("button", { name: /sarkanais 10, zilais 9/ }).click();
+      await pick(row.getByRole("button", { name: /sarkanais 10, zilais 9/ }));
     }
     await page.getByRole("button", { name: `Apstiprināt ${r}. raundu` }).click();
     await expect(page.getByRole("tab", { name: `${r}. raunds • saglabāts` })).toBeVisible();
@@ -223,7 +231,7 @@ test("the moderator scores three rounds on a phone; the public page follows with
   for (const r of [1, 2]) {
     await page.getByRole("tab", { name: new RegExp(`^${r}\\. raunds`) }).click();
     for (const row of await page.locator(".judge-row").all())
-      await row.getByRole("button", { name: /sarkanais 9, zilais 10/ }).click();
+      await pick(row.getByRole("button", { name: /sarkanais 9, zilais 10/ }));
     await page.getByRole("button", { name: `Apstiprināt ${r}. raundu` }).click();
   }
   await expect(page.locator(".offline-bar")).toContainText(
