@@ -123,6 +123,10 @@ test("the federation builds a card of three bouts, reorders it and publishes it"
   ).toBeVisible();
 
   await page.goto(`/sacensibas/${slug}`);
+  // The card streams in after the static shell.
+  await expect(page.locator("main").getByText(`Sarkanais Divi ${tag}`).first()).toBeVisible({
+    timeout: 10_000,
+  });
   const text = await page.locator("main").innerText();
   const at = (s: string) => text.indexOf(s);
   expect(at(`Sarkanais Trīs ${tag}`)).toBeGreaterThan(-1);
