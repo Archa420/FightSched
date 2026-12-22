@@ -87,6 +87,14 @@ export type DbSnapshot = {
     divisions:
       { code: string; age: string; ageName: string; gender: Gender; weight: string }[] | null;
     bouts: DbBout[];
+    /** Present only when the event has accepted participants. */
+    participants?: {
+      name: string;
+      slug: string | null;
+      country: Country;
+      club: string | null;
+      weight: string | null;
+    }[];
   }[];
 };
 
@@ -120,8 +128,11 @@ const WIN = { red: "r", blue: "b", draw: "n" } as const;
 function bout(b: DbBout, now: Date): RawBout {
   const r = b.result;
   const live = b.status === "live";
-  const elapsed =
-    b.clockMs + (b.roundStartedAt ? now.getTime() - new Date(b.roundStartedAt).getTime() : 0);
+  // A running clock stops at the round's length, as the moderator's does.
+  const elapsed = Math.min(
+    b.clockMs + (b.roundStartedAt ? now.getTime() - new Date(b.roundStartedAt).getTime() : 0),
+    b.minutes * 60000,
+  );
   const total = (rounds: [number, number][]) =>
     rounds.reduce<[number, number]>((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
   return {
@@ -209,6 +220,17 @@ export function fromSnapshot(s: DbSnapshot, now: Date = new Date()): Loaded {
       ? {
           divs: e.divisions.map((d) => ({ id: d.code, a: d.age, g: d.gender, label: d.weight })),
           ageNames: Object.fromEntries(e.divisions.map((d) => [d.age, d.ageName])),
+        }
+      : {}),
+    ...(e.participants?.length
+      ? {
+          participants: e.participants.map((p) => ({
+            n: p.name,
+            c: p.country,
+            ...(p.slug && known.has(p.slug) ? { id: p.slug } : {}),
+            ...(p.club ? { club: p.club } : {}),
+            ...(p.weight ? { w: p.weight } : {}),
+          })),
         }
       : {}),
   }));

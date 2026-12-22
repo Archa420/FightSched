@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getData } from "@/lib/data/source";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { BoutHeader, BoutScores, FormColumns, TaleOfTape } from "@/components/bout/BoutPage";
 
 export default function BoutPage({ params }: PageProps<"/sacensibas/[id]/[bout]">) {
@@ -26,6 +27,9 @@ async function Bout({ params }: { params: PageProps<"/sacensibas/[id]/[bout]">["
         <TaleOfTape d={d} e={e} i={i} />
         <FormColumns d={d} e={e} i={i} />
       </div>
+      {process.env.DATA_SOURCE === "db" && d.daysTo(e.date) >= -1 && d.daysTo(e.date) <= 0 && (
+        <LiveRefresh slugs={[e.id]} live={d.isLive(e)} />
+      )}
     </>
   );
 }

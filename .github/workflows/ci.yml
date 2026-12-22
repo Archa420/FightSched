@@ -30,11 +30,19 @@ jobs:
           pnpm exec supabase status -o json | jq -r '
             "DATA_SOURCE=db",
             "NEXT_PUBLIC_SUPABASE_URL=\(.API_URL)",
-            "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)"' >> "$GITHUB_ENV"
+            "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)",
+            "SUPABASE_SECRET_KEY=\(.SECRET_KEY // .SERVICE_ROLE_KEY)",
+            "E2E_AUTH=1"' >> "$GITHUB_ENV"
+      # Demo accounts for the login and registration e2e (local CI database only).
+      - run: pnpm db:demo-users
+      # Build again with the database set: the panel needs the Supabase URL and key at build time.
+      - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            test-results/

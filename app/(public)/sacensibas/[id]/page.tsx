@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { type Demo, type Ev } from "@/lib/data";
@@ -7,6 +8,7 @@ import { BoutDialogs, type Sheet } from "@/components/bout/BoutDialog";
 import { boutSheet } from "@/components/bout/BoutSheet";
 import { Bracket, BoutRow, DivisionHead, EventHeader, RING } from "@/components/events/Event";
 import { StickyEventBar } from "@/components/events/StickyEventBar";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { TournamentPicker } from "@/components/events/TournamentPicker";
 
 export default function EventPage({ params }: PageProps<"/sacensibas/[id]">) {
@@ -37,7 +39,35 @@ async function Event({ params }: { params: PageProps<"/sacensibas/[id]">["params
         image={e.image || RING}
       />
       {e.bracket ? <Tournament d={d} e={e} /> : <FightCard d={d} e={e} />}
+      {e.participants?.length ? <Participants e={e} /> : null}
+      {process.env.DATA_SOURCE === "db" && d.daysTo(e.date) >= -1 && d.daysTo(e.date) <= 0 && (
+        <LiveRefresh slugs={[e.id]} live={d.isLive(e)} />
+      )}
     </BoutDialogs>
+  );
+}
+
+/** Fighters the federation accepted for the event (not yet in a bout). */
+function Participants({ e }: { e: Ev }) {
+  const list = e.participants ?? [];
+  return (
+    <section className="wrap sec" aria-labelledby="dalibnieki-t">
+      <div className="sec-head">
+        <h2 className="sec-title big" id="dalibnieki-t">
+          Dalībnieki
+        </h2>
+        <span className="aside">{list.length}</span>
+      </div>
+      <ul className="parts">
+        {list.map((p, i) => (
+          <li key={`${p.n}-${i}`}>
+            <span className="pn">{p.id ? <Link href={`/cikstoni/${p.id}`}>{p.n}</Link> : p.n}</span>
+            {p.club && <span className="pc">{p.club}</span>}
+            {p.w && <span className="pw">{p.w}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

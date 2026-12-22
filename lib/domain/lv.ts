@@ -163,3 +163,53 @@ export const slugify = (text: string): string =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/*
+ * Age. Never stored: always computed from the birth date when shown. The database has the same
+ * two functions (private.age_on, private.sport_age); tests/unit/lv.test.ts and
+ * supabase/tests/004_coach_registrations.sql check the same cases.
+ */
+
+/** "2008-02-29" → its parts. Birth dates are calendar dates, not moments, so no time zone. */
+function dateParts(iso: string): { year: number; month: number; day: number } {
+  const [year, month, day] = iso.split("-").map(Number);
+  return { year, month: month - 1, day };
+}
+
+/**
+ * Age in whole years on the Riga calendar day of `on`. Someone born on 29 February turns a year
+ * older on 1 March in a common year, as Postgres age() counts it.
+ */
+export function ageOn(birthDate: string, on: Date): number {
+  const b = dateParts(birthDate);
+  const t = rigaParts(on);
+  const hadBirthday = t.month > b.month || (t.month === b.month && t.day >= b.day);
+  return t.year - b.year - (hadBirthday ? 0 : 1);
+}
+
+/** Sport age for age groups: the event's year in Riga minus the birth year. */
+export function sportAge(birthDate: string, eventDate: Date): number {
+  return rigaParts(eventDate).year - dateParts(birthDate).year;
+}
+
+/** A Riga wall time ("2027-03-28", "19:00") as a moment. Handles summer time. */
+export function rigaToDate(date: string, time: string): Date {
+  const { year, month, day } = dateParts(date);
+  const [h, min] = time.split(":").map(Number);
+  const wall = Date.UTC(year, month, day, h, min);
+  let guess = wall - 2 * 3600e3;
+  for (let i = 0; i < 3; i++) {
+    const p = rigaParts(new Date(guess));
+    guess += wall - Date.UTC(p.year, p.month, p.day, p.hour, p.minute);
+  }
+  return new Date(guess);
+}
+
+/** A moment as Riga date and time inputs: { date: "2027-03-28", time: "19:00" }. */
+export function rigaInputs(at: Date): { date: string; time: string } {
+  const p = rigaParts(at);
+  return {
+    date: `${p.year}-${pad2(p.month + 1)}-${pad2(p.day)}`,
+    time: `${pad2(p.hour)}:${pad2(p.minute)}`,
+  };
+}

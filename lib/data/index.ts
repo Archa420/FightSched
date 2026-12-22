@@ -27,6 +27,7 @@ import type {
   WinMethods,
 } from "@/lib/demo/types";
 import { daysTo, rigaDay, rigaInstant } from "./time";
+import { rigaParts } from "@/lib/domain/lv";
 import { nextPick as nextPickOf, type Pick } from "./pick";
 
 export const GENDER: Record<"M" | "S", string> = { M: "Vīrieši", S: "Sievietes" };
@@ -207,7 +208,15 @@ export function demo(now: Date, loaded?: Loaded) {
   };
 
   const upcoming = (e: RawEvent) => daysTo(e.date, now) >= 0;
-  const isLive = (e: RawEvent) => !!e.live && daysTo(e.date, now) === 0;
+  /**
+   * Live today, or since yesterday when an evening runs past midnight (until 06:00 in Riga). The
+   * date check keeps a live flag left in old demo data from showing as live for days.
+   */
+  const isLive = (e: RawEvent) => {
+    if (!e.live) return false;
+    const days = daysTo(e.date, now);
+    return days === 0 || (days === -1 && rigaParts(now).hour < 6);
+  };
   /** The prototype's statusOf, as data: live, or the relative/short date text. */
   const upcomingEvents = () => E.filter(upcoming).sort((a, b) => a.date.localeCompare(b.date));
   const resultsFeed = (sport: SportFilter = "all"): BoutRef[] =>

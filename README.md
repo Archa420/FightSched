@@ -39,3 +39,73 @@ pnpm db:test                    # pgTAP: RLS per role, scoring rules, demo purge
 - `tests/fixtures/db-snapshot.json` proves the database gives the pages exactly what the demo file
   does. After changing the snapshot or the seed: `pnpm db:seed --date 2026-12-03`, reset, then
   `pnpm db:snapshot`.
+
+## Login, coaches and federations
+
+Coaches sign up at `/registreties`, pick their federation and wait for it to approve them. They
+add their own fighters (`/admin/cikstoni`) and register them for events or for one corner of a
+bout (`/admin/pieteikumi`). The event's federation accepts or declines (`/admin`, "Gaida
+apstiprinājumu"); declining needs a reason the coach sees. Accepted fighters become public and
+show under "Dalībnieki" on the event page, or in their bout's corner.
+
+- Roles: super-admin (`admin`), federation admin (`organizer` of an organization of kind
+  `federation`), coach (`coach`, belongs to a federation). Row level security enforces them; the
+  panel only hides what a role can't use.
+- Federation admins are never self-registered: the super-admin creates the federation at
+  `/admin/federacijas` and invites the admin's email. The invite becomes the role once that email
+  is confirmed, so **email confirmation must be on in production** (Auth → Email).
+- Age is never stored. `ageOn` / `sportAge` in `lib/domain/lv.ts` and `private.age_on` /
+  `private.sport_age` in SQL compute it, tested on the same cases. Age groups use the sport age:
+  the event's year minus the birth year.
+
+```sh
+pnpm exec supabase db reset     # migrations + demo data
+pnpm db:demo-users              # admin@, federacija@, treneris@, jauns@demo.lv — password: see below
+pnpm db:make-admin you@example.com   # make your own (signed-up) account the super-admin
+```
+
+Both scripts use `SUPABASE_SECRET_KEY` from `.env.local` and are for your machine only.
+The demo password is `DEMO_PASSWORD` from `.env.local`. Left empty it is `demo-parole`, which the
+script accepts only for a local database (`127.0.0.1` / `localhost`): this repository is public.
+
+### Card builder and live scoring
+
+- `/admin/sacensibas/[id]`: Pamatinfo, **Cīņas** (fight nights: corners, judges, order),
+  Dalībnieki, **Moderatori**. `save_bout` saves a bout with its corners and judges at once; a
+  bout that is live or over can't be changed.
+- Judges never log in. The federation invites a **moderator** per event by email; the moderator
+  sees only `/admin/tiesraide` for their own events and enters each judge's card on a phone
+  (`/admin/sacensibas/[id]/tiesraide/[bout]`). Cards waiting for a connection stay on the phone
+  and are sent in order; the server replaces a round sent twice.
+- Totals, the winner on points, records and ages are always computed. A decision only comes from
+  `finish_by_decision()`; a stoppage removes the cards from that round on.
+- Public pages follow a live event without a reload: database triggers send a signal (no scores)
+  on the private Realtime topic `event:<slug>`, which anyone may listen to and nobody may send
+  to; the page then reads `/api/live/<slug>` and refreshes. Without Realtime it checks every 15 s
+  while a bout is live.
+
+### Bez Docker: mākoņa projekts
+
+For a **test** project with fictional data only.
+
+1. Create a free project at <https://supabase.com/dashboard> (region in Europe) and keep its
+   database password in a password manager.
+2. `pnpm exec supabase login` in your own terminal.
+3. Fill `.env.local` from Settings → API Keys and the project URL (Connect): see `.env.example`.
+   Set `DATA_SOURCE=db` and a `DEMO_PASSWORD` of at least 12 characters.
+4. Link and load:
+   ```sh
+   pnpm exec supabase link --project-ref <ref>        # the <ref> in https://<ref>.supabase.co
+   node scripts/seed-from-demo.mjs                    # demo data dated today
+   pnpm exec supabase db push --include-seed --dry-run   # check: this project, every migration
+   pnpm exec supabase db push --include-seed --yes
+   git restore supabase/seed.sql                      # CI uses the fixed date: don't commit it
+   pnpm db:demo-users
+   ```
+   Later migrations: `db push --dry-run`, then `db push --yes`, without `--include-seed`.
+   Never `db reset --remote` on a project you want to keep: it deletes everything, accounts too.
+5. Restart `pnpm dev`.
+
+Supabase's built-in email only reaches your organization's team addresses, about 2 emails an
+hour: test with the demo accounts. Keep email confirmation on (invites rely on it) and connect
+your own SMTP before a real launch.

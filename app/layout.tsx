@@ -7,6 +7,7 @@ import "@/styles/shell.css";
 import "@/styles/pages.css";
 import "@/styles/event.css";
 import "@/styles/lists.css";
+import "@/styles/admin.css";
 
 // Headings, names, nav, buttons, labels and numbers.
 const head = Barlow_Condensed({

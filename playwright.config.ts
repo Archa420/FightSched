@@ -14,9 +14,21 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
+      testIgnore: /bouts-live/,
       use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 } },
     },
-    { name: "phone", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
+    {
+      name: "phone",
+      testIgnore: /bouts-live/,
+      use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } },
+    },
+    // Writes public data (a new event, results): runs after the specs that compare with fixtures.
+    {
+      name: "db-writes",
+      testMatch: /bouts-live/,
+      dependencies: ["desktop", "phone"],
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 } },
+    },
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined

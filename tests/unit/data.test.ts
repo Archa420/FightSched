@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import fixtures from "@/tests/fixtures/prototype.json";
 import { demo, koRate, startOf, wr, type SportFilter, type TeamSort } from "@/lib/data";
+import { load } from "@/lib/data/load";
 
 const NOW = new Date("2026-12-03T12:00:00+02:00");
 const d = demo(NOW);
@@ -153,5 +154,18 @@ describe("judges and scorecards", () => {
     );
     expect(Object.keys(mine)).toEqual(Object.keys(cards));
     expect(mine).toEqual(cards);
+  });
+});
+
+describe("an evening past midnight", () => {
+  const data = load("2026-12-03");
+  it("is still live after midnight, until 06:00 in Riga", () => {
+    const late = demo(new Date("2026-12-04T01:30:00+02:00"), data);
+    expect(late.E.filter(late.isLive).map((e) => e.id)).toEqual(fixtures.live);
+    expect(late.liveBout()).not.toBeNull();
+    const morning = demo(new Date("2026-12-04T06:00:00+02:00"), data);
+    expect(morning.E.filter(morning.isLive)).toEqual([]);
+    const nextNight = demo(new Date("2026-12-05T01:00:00+02:00"), data);
+    expect(nextNight.E.filter(nextNight.isLive)).toEqual([]);
   });
 });
