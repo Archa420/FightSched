@@ -43,6 +43,13 @@ export function ModeratorScoring({ eventId, bout }: { eventId: string; bout: Adm
       (r) => !serverRounds.has(r) && !waiting.has(r),
     ) ?? Math.max(lastEnded, 1);
   const [round, setRound] = useState(firstOpen);
+  // The page stays mounted when the moderator goes back to the board and returns (Next keeps the
+  // previous route alive): once another round has ended, move to the first round still open.
+  useEffect(() => {
+    Promise.resolve().then(() => setRound(firstOpen));
+    // Only when a round ends, not on every pick or queue change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastEnded]);
   const [picked, setPicked] = useState<Record<string, [number, number]>>({});
   const [more, setMore] = useState(false);
 
