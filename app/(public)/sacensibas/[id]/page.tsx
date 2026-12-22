@@ -6,7 +6,13 @@ import { getData } from "@/lib/data/source";
 import { boutCount, whenLine } from "@/lib/domain/format";
 import { BoutDialogs, type Sheet } from "@/components/bout/BoutDialog";
 import { boutSheet } from "@/components/bout/BoutSheet";
-import { Bracket, BoutRow, DivisionHead, EventHeader, RING } from "@/components/events/Event";
+import {
+  Bracket,
+  BoutRow,
+  DivisionHead,
+  EventHeader,
+  eventPicture,
+} from "@/components/events/Event";
 import { StickyEventBar } from "@/components/events/StickyEventBar";
 import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { TournamentPicker } from "@/components/events/TournamentPicker";
@@ -36,7 +42,7 @@ async function Event({ params }: { params: PageProps<"/sacensibas/[id]">["params
         id={e.id}
         name={e.n}
         line={`${whenLine(e)} • ${e.venue}, ${e.city}`}
-        image={e.image || RING}
+        image={eventPicture(e)}
       />
       {e.bracket ? <Tournament d={d} e={e} /> : <FightCard d={d} e={e} />}
       {e.participants?.length ? <Participants e={e} /> : null}

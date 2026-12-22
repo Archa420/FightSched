@@ -3,22 +3,40 @@
 /* ---------- event header ---------- */
 .ehead {
   position: relative;
-  overflow: visible;
-  isolation: isolate;
   padding-bottom: 40px;
 }
-.ehead.has-count {
-  margin-bottom: 64px;
-  padding-bottom: 76px;
+/* The event's picture: the right third, a straight edge, text stays on the ink. */
+.ehead.has-pic {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  padding-bottom: 0;
 }
-.ehead-bg {
+.ehead.has-pic .ehead-in {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  margin: 0;
+  padding-left: max(var(--gut), calc((100vw - var(--w)) / 2));
+  padding-right: 40px;
+  padding-bottom: 40px;
+}
+.ehead-pic {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  background: var(--ink);
+}
+.ehead-pic img {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.28; /* dimmed photo: a scrim, not a gradient */
+}
+.ehead-pic.sport img,
+.evbar-img.sport {
+  filter: grayscale(1);
 }
 .ehead-in {
   position: relative;
@@ -57,12 +75,13 @@
 .ehead-cta {
   margin-top: 22px;
 }
-.ehead .band-count {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translate(-50%, 50%);
-  max-width: calc(100% - 2 * var(--gut));
+.ehead-count {
+  margin-top: 22px;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  border-block: 1px solid var(--line-dark);
+  justify-content: flex-start;
 }
 
 /* ---------- sticky event bar ---------- */
@@ -641,6 +660,21 @@
 @media (max-width: 760px) {
   .ehead-lines {
     font-size: 15px;
+  }
+  /* phones: the picture is a band above the title */
+  .ehead.has-pic {
+    display: block;
+    padding-bottom: 40px;
+  }
+  .ehead.has-pic .ehead-in {
+    padding: 4px var(--gut) 0;
+  }
+  .ehead-pic {
+    display: block;
+    height: 160px;
+  }
+  .ehead-count .cus {
+    gap: 8px;
   }
   .evbar {
     top: var(--top-h);

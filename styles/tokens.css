@@ -7,7 +7,6 @@
   --surface: #ffffff;
   --surface-hover: #f4f4f5;
   --ink: #111114; /* text, black buttons, dark panels and bands */
-  --band: #111114; /* grey band */
   --count-bg: #111114; /* countdown box */
 
   /* text */
@@ -34,7 +33,6 @@
   /* bars */
   --bar: 3px;
   --bar-win: 4px;
-  --diag: 5px;
 
   /* no shadows: a hairline where a card needs an edge */
   --shadow: 0 0 0 1px var(--line);

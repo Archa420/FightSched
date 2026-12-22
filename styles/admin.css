@@ -298,7 +298,12 @@ fieldset.field {
 }
 .auth-box {
   width: 100%;
+  min-width: 0;
   max-width: 460px;
+}
+/* Long names such as NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY break instead of widening the page. */
+.auth-box code {
+  overflow-wrap: anywhere;
 }
 .auth-box .wordmark {
   display: inline-block;

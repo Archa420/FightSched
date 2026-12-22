@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Demo, Ev } from "@/lib/data";
 import { COUNTRY, SPORTS, STAGE, startOf } from "@/lib/data";
 import { boutTag, method, roundTxt, statusOf, whenLine } from "@/lib/domain/format";
@@ -11,20 +12,46 @@ import { Photo } from "@/components/ui/Photo";
 import { Status } from "@/components/ui/Status";
 import { OpenBout } from "@/components/bout/BoutDialog";
 import { BoutMid } from "@/components/bout/BoutParts";
+import { sportStyle } from "@/lib/sports";
 import { TagLine } from "./TagLine";
 
-export const RING = "/img/ring.jpg";
+/**
+ * The picture for an event: its own image if it has one, else its sport's photo (black and white,
+ * standing for the sport only). Null when there is neither.
+ */
+export function eventPicture(e: Ev): { src: string; sport: boolean; pos?: string } | null {
+  if (e.image) return { src: e.image, sport: false };
+  const p = sportStyle(e.sport)?.photo;
+  return p ? { src: p.src, sport: true, pos: p.pos } : null;
+}
 
-/** Ink header with the dimmed event image (the prototype's eventHead). */
+/** Ink event header; the event's picture fills its right third (a band above the title on phones). */
 export function EventHeader({ d, e }: { d: Demo; e: Ev }) {
   const soon = d.upcoming(e) && !d.isLive(e);
+  const pic = eventPicture(e);
   const extra = [e.org, e.tickets && d.upcoming(e) ? `Biļetes ${e.tickets}` : ""]
     .filter(Boolean)
     .join(" • ");
   return (
-    <header className={`ehead dark${soon ? " has-count" : ""}`} id="ev-head">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="ehead-bg" src={e.image || RING} alt="" />
+    <header className={`ehead dark${pic ? " has-pic" : ""}`} id="ev-head">
+      {pic ? (
+        <span className={`ehead-pic${pic.sport ? " sport" : ""}`} aria-hidden="true">
+          {pic.sport ? (
+            <Image
+              src={pic.src}
+              alt=""
+              fill
+              sizes="(max-width: 760px) 100vw, 34vw"
+              loading="eager"
+              style={{ objectPosition: pic.pos }}
+            />
+          ) : (
+            // The event's own image may live elsewhere (uploaded later): a plain img.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={pic.src} alt="" />
+          )}
+        </span>
+      ) : null}
       <div className="wrap ehead-in">
         <BackLink href="/sacensibas" label="Sacensības" />
         <div className="ehead-top">
@@ -40,15 +67,13 @@ export function EventHeader({ d, e }: { d: Demo; e: Ev }) {
           </span>
           <span className="muted-d">{extra}</span>
         </div>
+        {soon ? (
+          <Countdown at={startOf(e).getTime()} now={d.now.getTime()} className="ehead-count" />
+        ) : null}
         <div className="ehead-cta">
           <SaveButton k="e" id={e.id} variant="gold" />
         </div>
       </div>
-      {soon ? (
-        <div className="band-count">
-          <Countdown at={startOf(e).getTime()} now={d.now.getTime()} />
-        </div>
-      ) : null}
     </header>
   );
 }

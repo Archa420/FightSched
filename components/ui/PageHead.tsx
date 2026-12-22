@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { BackLink } from "./Bits";
 
-const RING = "/img/ring.jpg";
-
 /**
- * Ink detail header (the prototype's pageHero), the same frame as the event header: back link,
- * badge row, big title, info lines, call to action. `below` sits under the header (stat band).
+ * Ink detail header for bout, fighter and team pages: back link, badge row, big title, info lines,
+ * call to action. Plain ink, no photo (the sport photos never stand next to a fighter's name).
+ * `below` sits under the header (stat band).
  */
 export function PageHead({
   back,
@@ -14,7 +13,6 @@ export function PageHead({
   sub,
   lines = [],
   cta,
-  image,
   below,
   className = "",
 }: {
@@ -24,15 +22,12 @@ export function PageHead({
   sub?: ReactNode;
   lines?: ReactNode[];
   cta?: ReactNode;
-  image?: string | null;
   below?: ReactNode;
   className?: string;
 }) {
   return (
     <>
       <header className={`ehead dark ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="ehead-bg" src={image || RING} alt="" />
         <div className="wrap ehead-in">
           <BackLink href={back.href} label={back.label} />
           {top ? <div className="ehead-top">{top}</div> : null}

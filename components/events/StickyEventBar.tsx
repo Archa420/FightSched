@@ -13,7 +13,7 @@ export function StickyEventBar({
   id: string;
   name: string;
   line: string;
-  image: string;
+  image: { src: string; sport: boolean } | null;
 }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -28,8 +28,10 @@ export function StickyEventBar({
   return (
     <div className={`evbar${show ? " show" : ""}`} aria-hidden={!show} inert={!show}>
       <div className="wrap evbar-in">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="evbar-img" src={image} alt="" />
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={`evbar-img${image.sport ? " sport" : ""}`} src={image.src} alt="" />
+        ) : null}
         <span className="evbar-txt">
           <b>{name}</b>
           <small>{line}</small>

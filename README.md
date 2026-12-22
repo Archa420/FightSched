@@ -1,10 +1,20 @@
 # Cīņu kalendārs
 
-MMA, boxing and kickboxing events in Latvia and the Baltics. Latvian UI, dark only.
+MMA, boxing and kickboxing events in Latvia and the Baltics. Latvian UI: white pages with ink
+bands, gold as the only accent, one typeface (Chakra Petch).
 
-- Design source of truth: [`docs/prototype/cinu-kalendars.html`](docs/prototype/cinu-kalendars.html) — open it in a browser.
+- Design source of truth: [`docs/design-v2/skice.html`](docs/design-v2/skice.html), the approved
+  home page sketch; open it in a browser at 1366 and 390 px. The task behind it is
+  [`docs/design-v2/prompt.md`](docs/design-v2/prompt.md). The older prototype
+  ([`docs/prototype/cinu-kalendars.html`](docs/prototype/cinu-kalendars.html)) still defines the
+  data, the lists and the other pages' layout, not their look.
 - Stack: Next.js 16 (App Router, Cache Components) · Supabase (Postgres, Auth, RLS, Storage, Realtime) · Vercel.
-- Styles: `styles/tokens.css` and `styles/components.css` are ported verbatim from the prototype. Keep class names identical.
+- Styles: colours and sizes live in `styles/tokens.css` (the panel's `styles/admin.css` uses the
+  same names). Gold is a fill or a bar with ink text; gold text only on ink.
+- Sports: `lib/sports.ts` describes each sport's name, colours and photo (path, crop for desktop and
+  phone, author). To change a photo, put a new file in `public/img/sports/` and edit one entry.
+  The photos are CC BY 2.0 ([sources](docs/design-v2/foto-avoti.md)); the footer credits them.
+  They stand for the sport only: never on a fighter's profile, a bout page or by a fighter's name.
 
 ## Develop
 
@@ -13,7 +23,8 @@ pnpm install
 cp .env.example .env.local
 pnpm dev            # http://localhost:3000
 pnpm test           # Vitest (runs in a non-Riga time zone on purpose)
-pnpm build && pnpm e2e   # Playwright, desktop 1280 px + phone 390 px
+pnpm build && pnpm e2e   # Playwright, desktop 1366 px + phone 390 px
+STEP=v2 pnpm review      # screenshots: docs/design-review/step-v2/{before,after}
 pnpm exec supabase start # local Postgres/Auth (needs Docker)
 ```
 

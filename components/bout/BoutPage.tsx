@@ -56,7 +56,6 @@ export function BoutHeader({ d, e, i }: { d: Demo; e: Ev; i: number }) {
     <PageHead
       className="bhead"
       back={{ href: `/sacensibas/${e.id}`, label: e.n }}
-      image={e.image}
       top={
         <>
           <Link className="badge" href={`/sacensibas/${e.id}`}>
