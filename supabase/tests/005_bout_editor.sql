@@ -34,6 +34,14 @@ grant all on ids to authenticated, anon;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000f1","role":"authenticated"}';
 
+-- What the panel does: create a draft and read it back in one statement.
+select lives_ok(
+  $$ insert into events (slug, name, sport, type, starts_at, organization_id, status)
+     values ('be-new-draft', 'Jauns melnraksts', 'mma', 'fight_night', now() + interval '5 days',
+             '00000000-0000-0000-0000-00000000f001', 'draft')
+     returning id, status $$,
+  'federation: insert ... returning sees the new draft event');
+
 insert into ids select 'b1', save_bout('00000000-0000-0000-0000-0000000e0001', null, jsonb_build_object(
   'weight_class_id', (select id from weight_classes where sport = 'mma' and name = 'Vieglā'),
   'rounds', 3, 'round_minutes', 5, 'is_main_event', true,
