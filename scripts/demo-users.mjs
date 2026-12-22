@@ -1,10 +1,10 @@
 // Demo accounts for trying the panel locally (after `supabase db reset`, which loads the demo
 // data). Not part of seed.sql: the demo-purge test expects no accounts tied to demo rows.
 //   pnpm db:demo-users
-// Every account's password: demo-parole
-import { admin, check, ensureMembership, ensureUser } from "./admin-lib.mjs";
+// Password: DEMO_PASSWORD from .env.local; "demo-parole" only for a local database.
+import { admin, check, demoPassword, ensureMembership, ensureUser } from "./admin-lib.mjs";
 
-const PASSWORD = "demo-parole";
+const { password: PASSWORD, isDefault } = demoPassword();
 const sb = admin();
 
 const fed = check(
@@ -106,7 +106,7 @@ if (!exists) {
   );
 }
 
-console.log(`Demo konti (parole: ${PASSWORD}):
+console.log(`Demo konti (parole: ${isDefault ? PASSWORD : "DEMO_PASSWORD no .env.local"}):
   admin@demo.lv        super-admins: federācijas un ielūgumi
   federacija@demo.lv   ${fed.name}: pieteikumi un sacensības
   treneris@demo.lv     apstiprināts treneris ar cīkstoni Roberts Kalniņš

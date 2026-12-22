@@ -12,7 +12,8 @@ test.skip(!process.env.E2E_AUTH, "needs a local Supabase with demo users (E2E_AU
 test.skip(({ isMobile }) => isMobile, "one run (desktop) is enough: it writes data");
 test.describe.configure({ mode: "serial" });
 
-const PASSWORD = "demo-parole";
+/** Same rule as scripts/admin-lib.mjs: the default only works against a local database. */
+const PASSWORD = process.env.DEMO_PASSWORD || "demo-parole";
 const last = `Testiņš${Date.now().toString(36)}`;
 const name = `E2e ${last}`;
 

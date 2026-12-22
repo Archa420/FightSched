@@ -27,7 +27,43 @@ export function admin() {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-/** The user with this email, created (confirmed) when missing. */
+const LOCAL_DEFAULT = "demo-parole";
+
+/** Is the Supabase URL this machine (a local `supabase start`)? */
+export function isLocal() {
+  loadEnv();
+  try {
+    const host = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname;
+    return host === "127.0.0.1" || host === "localhost";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The demo accounts' password: DEMO_PASSWORD, or "demo-parole" for a local database only. The
+ * repository is public, so a cloud project must never use the default.
+ */
+export function demoPassword() {
+  loadEnv();
+  const p = process.env.DEMO_PASSWORD?.trim();
+  if (p) {
+    if (p.length < 12) {
+      console.error("DEMO_PASSWORD jābūt vismaz 12 zīmes garai.");
+      process.exit(1);
+    }
+    return { password: p, isDefault: false };
+  }
+  if (!isLocal()) {
+    console.error(
+      "Mākoņa projektam iestatiet DEMO_PASSWORD failā .env.local (vismaz 12 zīmes): noklusējuma parole ir redzama publiskajā repozitorijā.",
+    );
+    process.exit(1);
+  }
+  return { password: LOCAL_DEFAULT, isDefault: true };
+}
+
+/** The user with this email, created (confirmed) when missing; an existing one gets the password. */
 export async function ensureUser(sb, email, password, meta = {}) {
   const made = await sb.auth.admin.createUser({
     email,
@@ -40,7 +76,11 @@ export async function ensureUser(sb, email, password, meta = {}) {
     const { data, error } = await sb.auth.admin.listUsers({ page, perPage: 200 });
     if (error) throw error;
     const u = data.users.find((x) => x.email?.toLowerCase() === email.toLowerCase());
-    if (u) return u;
+    if (u) {
+      const { error: upd } = await sb.auth.admin.updateUserById(u.id, { password });
+      if (upd) throw upd;
+      return u;
+    }
     if (data.users.length < 200) break;
   }
   throw made.error;
