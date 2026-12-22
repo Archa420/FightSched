@@ -107,7 +107,8 @@ test("the federation builds a card of three bouts, reorders it and publishes it"
   await expect(page.getByRole("link", { name: "Publiskā lapa" })).toHaveCount(0);
 
   // Publish; the public page lists the bouts in the new order.
-  const eventForm = page.locator("form", { has: page.locator("input[name=venue]") });
+  // The previous route (the new-event form) stays in the page, hidden: use the visible form.
+  const eventForm = page.locator("form:visible", { has: page.locator("input[name=venue]") });
   await eventForm.locator("select[name=status]").selectOption("published");
   await eventForm.getByRole("button", { name: "Saglabāt", exact: true }).click();
   await expect(page).toHaveURL(/zina=saglabats/);
