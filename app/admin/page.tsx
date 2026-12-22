@@ -12,7 +12,7 @@ import {
   pendingCoaches,
   weightClasses,
 } from "@/lib/admin/data";
-import { requireSession } from "@/lib/admin/session";
+import { onlyModerator, requireSession } from "@/lib/admin/session";
 import { SPORTS } from "@/lib/data/labels";
 import { getNow } from "@/lib/data/now";
 
@@ -31,6 +31,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 async function Inbox({ searchParams }: { searchParams: PageProps<"/admin">["searchParams"] }) {
   const s = await requireSession();
   // Coaches start at their fighters; the menu takes a federation admin here.
+  if (onlyModerator(s)) redirect("/admin/tiesraide");
   if (!s.isAdmin && s.fedIds.length === 0) redirect("/admin/cikstoni");
 
   const sp = await searchParams;

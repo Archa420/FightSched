@@ -460,3 +460,114 @@ fieldset.field {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- live board and scoring (phone first) ---------- */
+
+.adm-note {
+  margin: 4px 0 12px;
+  color: var(--text-2);
+  font-size: var(--t-label);
+}
+.live-list {
+  padding: 0;
+  list-style: none;
+}
+.live-row {
+  flex-wrap: wrap;
+}
+.live-row.is-live {
+  box-shadow: inset var(--bar-win) 0 0 var(--accent);
+}
+.live-row .acts .btn {
+  min-height: var(--btn-h);
+}
+.live-clock {
+  font-family: var(--f-head);
+  font-size: var(--t-name);
+}
+.result-sheet {
+  flex-basis: 100%;
+  margin-top: 12px;
+}
+.score-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.score-head .side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.score-head .side.red {
+  border-left: var(--bar-win) solid var(--ink);
+}
+.score-head .side.blue {
+  border-left: var(--bar-win) dashed var(--ink);
+}
+.score-head strong {
+  font-family: var(--f-head);
+  font-size: var(--t-name);
+}
+.round-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.judge-rows {
+  display: grid;
+  gap: 12px;
+}
+.judge-row {
+  margin: 0;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.judge-row legend {
+  padding: 0 4px;
+  font-family: var(--f-head);
+  font-size: var(--t-nav);
+  text-transform: uppercase;
+}
+.score-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+.score-btn {
+  min-height: 56px;
+  font-family: var(--f-head);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+.score-btn.on {
+  background: var(--ink);
+  color: var(--on-dark);
+  box-shadow: inset 0 calc(-1 * var(--bar)) 0 var(--accent);
+}
+.btn.big {
+  min-height: 56px;
+  font-size: var(--t-name);
+}
+.offline-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.decision {
+  margin-top: 16px;
+}
+.decision-line {
+  font-family: var(--f-head);
+  font-size: var(--t-name);
+}

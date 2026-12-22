@@ -5,12 +5,14 @@ import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { BoutEditor } from "@/components/admin/BoutEditor";
 import { EventForm } from "@/components/admin/EventForm";
+import { Moderators } from "@/components/admin/Moderators";
 import { AdminHead, Empty, Loading } from "@/components/admin/Page";
 import { CORNER, ageText, kg } from "@/lib/admin/fmt";
 import {
   ageGroups,
   cornerCandidates,
   eventBouts,
+  eventModerators,
   fedEvents,
   fedRegistrations,
   officialsFor,
@@ -49,10 +51,11 @@ async function EventEdit({
   ]);
   if (!event) notFound();
   const fightNight = event.type === "fight_night";
-  const [bouts, candidates, officials] = await Promise.all([
+  const [bouts, candidates, officials, moderators] = await Promise.all([
     eventBouts(event.id),
     fightNight ? cornerCandidates(event.id, event.sport) : Promise.resolve([]),
     fightNight ? officialsFor(event.organization_id) : Promise.resolve([]),
+    eventModerators(event.id),
   ]);
   const isPublic = ["published", "live", "finished"].includes(event.status);
   return (
@@ -78,6 +81,7 @@ async function EventEdit({
         <a href="#pamatinfo">Pamatinfo</a>
         <a href="#cinas">Cīņas ({bouts.length})</a>
         <a href="#dalibnieki">Dalībnieki ({accepted.length})</a>
+        <a href="#moderatori">Moderatori ({moderators.filter((m) => !m.pending).length})</a>
       </nav>
       {sp.zina === "saglabats" && (
         <p className="adm-ok" style={{ marginBottom: 16 }}>
@@ -142,6 +146,11 @@ async function EventEdit({
           </div>
         ))}
       </div>
+
+      <h2 className="adm-h2" id="moderatori">
+        Moderatori
+      </h2>
+      <Moderators eventId={event.id} list={moderators} />
     </>
   );
 }

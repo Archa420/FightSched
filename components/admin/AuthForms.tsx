@@ -109,7 +109,7 @@ export function SignupForm({ federations }: { federations: { id: string; name: s
           checked={invited}
           onChange={(e) => setInvited(e.target.checked)}
         />
-        Mani ielūdza kā federācijas administratoru
+        Mani ielūdza (federācijas administrators vai pasākuma moderators)
       </label>
       <div className="row-btns">
         <Submit pending={pending}>Reģistrēties</Submit>

@@ -17,7 +17,7 @@ export default function WaitingPage() {
 async function Waiting() {
   const s = await getSession();
   if (!s) redirect("/pieslegties");
-  if (s.isAdmin || s.isCoach || s.fedIds.length > 0) redirect("/admin");
+  if (s.isAdmin || s.isCoach || s.fedIds.length > 0 || s.modEventIds.length > 0) redirect("/admin");
   const coach = s.memberships.find((m) => m.role === "coach");
   return (
     <>

@@ -8,7 +8,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const how = (email: string) =>
-  `Ielūgums ${email} izveidots. Palūdziet viņu reģistrēties lapā /registreties ar šo e-pastu un atzīmēt „Mani ielūdza kā federācijas administratoru”. Pēc e-pasta apstiprināšanas viņš būs federācijas admins.`;
+  `Ielūgums ${email} izveidots. Palūdziet viņu reģistrēties lapā /registreties ar šo e-pastu un atzīmēt „Mani ielūdza”. Pēc e-pasta apstiprināšanas viņš būs federācijas admins.`;
 
 async function invite(orgId: string, email: string): Promise<FormState> {
   const sb = await supabaseServer();

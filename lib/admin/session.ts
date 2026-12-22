@@ -25,6 +25,8 @@ export type Session = {
   fedIds: string[];
   /** Approved coach in at least one federation. */
   isCoach: boolean;
+  /** Events the user moderates (event_staff, with an approved moderator role). */
+  modEventIds: string[];
 };
 
 /** Is Supabase configured? Without it the panel shows a setup note instead of failing. */
@@ -45,13 +47,17 @@ export const getSession = cache(async (): Promise<Session | null> => {
   // Invites sent after the account was made become roles on the next visit.
   await sb.rpc("claim_invites");
 
-  const [{ data: rows }, { data: profile }] = await Promise.all([
+  const [{ data: rows }, { data: profile }, { data: staff }] = await Promise.all([
     sb
       .from("memberships")
       .select("id, role, status, reason, organization_id, org:organizations(name, kind)")
       .eq("user_id", claims.sub)
       .order("created_at"),
     sb.from("profiles").select("full_name").eq("id", claims.sub).maybeSingle(),
+    sb
+      .from("event_staff")
+      .select("event_id, event:events(organization_id)")
+      .eq("user_id", claims.sub),
   ]);
   const memberships = (rows ?? []) as unknown as Membership[];
   const approved = memberships.filter((m) => m.status === "approved");
@@ -63,6 +69,15 @@ export const getSession = cache(async (): Promise<Session | null> => {
     isAdmin: approved.some((m) => m.role === "admin"),
     fedIds: approved.filter((m) => m.role === "organizer").map((m) => m.organization_id!),
     isCoach: approved.some((m) => m.role === "coach"),
+    modEventIds: (
+      (staff ?? []) as unknown as { event_id: string; event: { organization_id: string } | null }[]
+    )
+      .filter((x) =>
+        approved.some(
+          (m) => m.role === "moderator" && m.organization_id === x.event?.organization_id,
+        ),
+      )
+      .map((x) => x.event_id),
   };
 });
 
@@ -70,8 +85,32 @@ export const getSession = cache(async (): Promise<Session | null> => {
 export async function requireSession(): Promise<Session> {
   const s = await getSession();
   if (!s) redirect("/pieslegties");
-  if (!s.isAdmin && !s.isCoach && s.fedIds.length === 0) redirect("/admin/gaida");
+  if (!s.isAdmin && !s.isCoach && s.fedIds.length === 0 && s.modEventIds.length === 0)
+    redirect("/admin/gaida");
   return s;
+}
+
+/** Only a moderator: no other panel than the live one. */
+export const onlyModerator = (s: Session) =>
+  !s.isAdmin && !s.isCoach && s.fedIds.length === 0 && s.modEventIds.length > 0;
+
+/**
+ * May run this event live: the admin, its federation, or a moderator on its staff. The database
+ * checks the same (can_moderate_event) on every step.
+ */
+export async function requireModerator(eventId: string): Promise<Session> {
+  const s = await requireSession();
+  if (s.isAdmin || s.modEventIds.includes(eventId)) return s;
+  if (s.fedIds.length > 0) {
+    const sb = await supabaseServer();
+    const { data } = await sb
+      .from("events")
+      .select("organization_id")
+      .eq("id", eventId)
+      .maybeSingle();
+    if (data && s.fedIds.includes(data.organization_id as string)) return s;
+  }
+  redirect(onlyModerator(s) ? "/admin/tiesraide" : "/admin");
 }
 
 export async function requireCoach(): Promise<Session> {

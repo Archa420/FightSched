@@ -68,6 +68,22 @@ Both scripts use `SUPABASE_SECRET_KEY` from `.env.local` and are for your machin
 The demo password is `DEMO_PASSWORD` from `.env.local`. Left empty it is `demo-parole`, which the
 script accepts only for a local database (`127.0.0.1` / `localhost`): this repository is public.
 
+### Card builder and live scoring
+
+- `/admin/sacensibas/[id]`: Pamatinfo, **Cīņas** (fight nights: corners, judges, order),
+  Dalībnieki, **Moderatori**. `save_bout` saves a bout with its corners and judges at once; a
+  bout that is live or over can't be changed.
+- Judges never log in. The federation invites a **moderator** per event by email; the moderator
+  sees only `/admin/tiesraide` for their own events and enters each judge's card on a phone
+  (`/admin/sacensibas/[id]/tiesraide/[bout]`). Cards waiting for a connection stay on the phone
+  and are sent in order; the server replaces a round sent twice.
+- Totals, the winner on points, records and ages are always computed. A decision only comes from
+  `finish_by_decision()`; a stoppage removes the cards from that round on.
+- Public pages follow a live event without a reload: database triggers send a signal (no scores)
+  on the private Realtime topic `event:<slug>`, which anyone may listen to and nobody may send
+  to; the page then reads `/api/live/<slug>` and refreshes. Without Realtime it checks every 15 s
+  while a bout is live.
+
 ### Bez Docker: mākoņa projekts
 
 For a **test** project with fictional data only.

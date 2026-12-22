@@ -106,8 +106,41 @@ if (!exists) {
   );
 }
 
+// A moderator for one of the federation's fight nights (the next one still to run).
+const modEvent = check(
+  await sb
+    .from("events")
+    .select("id, name, starts_at")
+    .eq("organization_id", fed.id)
+    .eq("type", "fight_night")
+    .in("status", ["published", "live"])
+    .order("starts_at")
+    .limit(1)
+    .maybeSingle(),
+  "Moderatora pasākums",
+);
+if (modEvent) {
+  const mod = await ensureUser(sb, "moderators@demo.lv", PASSWORD, {
+    full_name: "Marta Moderatore",
+  });
+  await ensureMembership(sb, {
+    user_id: mod.id,
+    role: "moderator",
+    organization_id: fed.id,
+    club_id: null,
+    status: "approved",
+  });
+  check(
+    await sb
+      .from("event_staff")
+      .upsert({ event_id: modEvent.id, user_id: mod.id }, { onConflict: "event_id,user_id" }),
+    "Moderatora pasākums",
+  );
+}
+
 console.log(`Demo konti (parole: ${isDefault ? PASSWORD : "DEMO_PASSWORD no .env.local"}):
   admin@demo.lv        super-admins: federācijas un ielūgumi
   federacija@demo.lv   ${fed.name}: pieteikumi un sacensības
   treneris@demo.lv     apstiprināts treneris ar cīkstoni Roberts Kalniņš
-  jauns@demo.lv        treneris, kas gaida federācijas apstiprinājumu`);
+  jauns@demo.lv        treneris, kas gaida federācijas apstiprinājumu
+  moderators@demo.lv   ${modEvent ? `moderators pasākumā „${modEvent.name}”` : "(nav publicēta federācijas cīņu vakara)"}`);

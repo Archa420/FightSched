@@ -40,6 +40,8 @@ async function Menu() {
     items.push({ href: "/admin", label: "Gaida apstiprinājumu" });
     items.push({ href: "/admin/sacensibas", label: "Sacensības" });
   }
+  if (s.isAdmin || s.fedIds.length > 0 || s.modEventIds.length > 0)
+    items.push({ href: "/admin/tiesraide", label: "Tiešraide" });
   if (s.isAdmin) items.push({ href: "/admin/federacijas", label: "Federācijas" });
   return <AdminNav items={items} name={s.name} />;
 }

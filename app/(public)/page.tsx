@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getData } from "@/lib/data/source";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { EventBand, Hero, LiveStrip, TeamsBoard, TopFighters } from "@/components/home/Home";
 import { Carousel } from "@/components/home/Carousel";
 import { EventCard } from "@/components/events/EventCard";
@@ -17,6 +18,8 @@ export default function HomePage() {
 async function Home() {
   const d = await getData();
   const he = d.heroEvent();
+  // Events today (or since yesterday evening): the live strip and the lists follow them.
+  const today = d.E.filter((e) => d.daysTo(e.date) >= -1 && d.daysTo(e.date) <= 0);
   const up = d
     .upcomingEvents()
     .filter((e) => e !== he)
@@ -25,6 +28,9 @@ async function Home() {
   return (
     <>
       <LiveStrip d={d} />
+      {process.env.DATA_SOURCE === "db" && (
+        <LiveRefresh slugs={today.map((e) => e.id)} live={today.some(d.isLive)} />
+      )}
 
       {he ? (
         <div className="wrap lead">

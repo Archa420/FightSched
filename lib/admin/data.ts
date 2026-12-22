@@ -554,3 +554,54 @@ export async function officialsFor(orgId: string) {
     .order("full_name");
   return (data ?? []) as { id: string; full_name: string }[];
 }
+
+export type LiveEvent = {
+  id: string;
+  slug: string;
+  name: string;
+  status: string;
+  starts_at: string;
+};
+
+/** Events the user may run live: their federations' (the admin: all), or the ones they moderate. */
+export async function liveEvents(s: Session): Promise<LiveEvent[]> {
+  const sb = await supabaseServer();
+  let q = sb
+    .from("events")
+    .select("id, slug, name, status, starts_at")
+    .in("status", ["published", "live"])
+    .order("starts_at");
+  if (!s.isAdmin) {
+    const orgs = s.fedIds.length ? `organization_id.in.(${s.fedIds.join(",")})` : "";
+    const mods = s.modEventIds.length ? `id.in.(${s.modEventIds.join(",")})` : "";
+    const or = [orgs, mods].filter(Boolean).join(",");
+    if (!or) return [];
+    q = q.or(or);
+  }
+  const { data } = await q;
+  return (data ?? []) as LiveEvent[];
+}
+
+/** One event, for the live pages (RLS: staff of the event, or public). */
+export async function liveEvent(id: string): Promise<LiveEvent | null> {
+  const sb = await supabaseServer();
+  const { data } = await sb
+    .from("events")
+    .select("id, slug, name, status, starts_at")
+    .eq("id", id)
+    .maybeSingle();
+  return (data as LiveEvent | null) ?? null;
+}
+
+export type EventModerator = {
+  user_id: string | null;
+  email: string;
+  name: string | null;
+  pending: boolean;
+};
+
+export async function eventModerators(eventId: string): Promise<EventModerator[]> {
+  const sb = await supabaseServer();
+  const { data } = await sb.rpc("event_moderators", { p_event: eventId });
+  return (data ?? []) as EventModerator[];
+}

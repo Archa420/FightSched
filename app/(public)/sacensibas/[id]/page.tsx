@@ -8,6 +8,7 @@ import { BoutDialogs, type Sheet } from "@/components/bout/BoutDialog";
 import { boutSheet } from "@/components/bout/BoutSheet";
 import { Bracket, BoutRow, DivisionHead, EventHeader, RING } from "@/components/events/Event";
 import { StickyEventBar } from "@/components/events/StickyEventBar";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { TournamentPicker } from "@/components/events/TournamentPicker";
 
 export default function EventPage({ params }: PageProps<"/sacensibas/[id]">) {
@@ -39,6 +40,9 @@ async function Event({ params }: { params: PageProps<"/sacensibas/[id]">["params
       />
       {e.bracket ? <Tournament d={d} e={e} /> : <FightCard d={d} e={e} />}
       {e.participants?.length ? <Participants e={e} /> : null}
+      {process.env.DATA_SOURCE === "db" && d.daysTo(e.date) >= -1 && d.daysTo(e.date) <= 0 && (
+        <LiveRefresh slugs={[e.id]} live={d.isLive(e)} />
+      )}
     </BoutDialogs>
   );
 }

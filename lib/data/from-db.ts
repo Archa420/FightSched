@@ -128,8 +128,11 @@ const WIN = { red: "r", blue: "b", draw: "n" } as const;
 function bout(b: DbBout, now: Date): RawBout {
   const r = b.result;
   const live = b.status === "live";
-  const elapsed =
-    b.clockMs + (b.roundStartedAt ? now.getTime() - new Date(b.roundStartedAt).getTime() : 0);
+  // A running clock stops at the round's length, as the moderator's does.
+  const elapsed = Math.min(
+    b.clockMs + (b.roundStartedAt ? now.getTime() - new Date(b.roundStartedAt).getTime() : 0),
+    b.minutes * 60000,
+  );
   const total = (rounds: [number, number][]) =>
     rounds.reduce<[number, number]>((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
   return {
