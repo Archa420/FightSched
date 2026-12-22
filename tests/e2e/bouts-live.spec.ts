@@ -123,12 +123,11 @@ test("the federation builds a card of three bouts, reorders it and publishes it"
   ).toBeVisible();
 
   await page.goto(`/sacensibas/${slug}`);
-  // The card streams in after the static shell.
-  await expect(page.locator("main").getByText(`Sarkanais Divi ${tag}`).first()).toBeVisible({
-    timeout: 10_000,
-  });
-  const text = await page.locator("main").innerText();
-  const at = (s: string) => text.indexOf(s);
+  // The card streams in after the static shell. Names are split into first and last name
+  // elements, so compare the text without whitespace.
+  await expect(page.locator("main .brow").first()).toBeVisible({ timeout: 10_000 });
+  const text = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, "");
+  const at = (s: string) => text.indexOf(s.replace(/\s+/g, ""));
   expect(at(`Sarkanais Trīs ${tag}`)).toBeGreaterThan(-1);
   expect(at(`Sarkanais Trīs ${tag}`)).toBeLessThan(at(`Zilais Viens ${tag}`));
   expect(at(`Zilais Viens ${tag}`)).toBeLessThan(at(`Sarkanais Divi ${tag}`));
