@@ -6,6 +6,8 @@ import { DEMO_NOW } from "@/playwright.review.config";
 const STEP = process.env.STEP ?? "00";
 const OUT = `docs/design-review/step-${STEP}`;
 const PROTO = pathToFileURL(resolve("docs/prototype/cinu-kalendars.html")).href;
+// Design v2: the approved home page sketch. Other pages keep the prototype's layout.
+const SKETCH = pathToFileURL(resolve("docs/design-v2/skice.html")).href;
 
 /** [file name, prototype hash, app path, optional action before the shot] */
 type Shot = [string, string, string, ((p: Page) => Promise<void>)?];
@@ -36,7 +38,7 @@ async function settle(p: Page) {
   // Full-page shots draw fixed bars at the first viewport's bottom, over the content.
   // Put them in normal flow at the end of the page instead (screenshots only).
   await p.addStyleTag({
-    content: ".promo,.tabbar{position:static!important} body{padding-bottom:0!important}",
+    content: ".tabbar{position:static!important} body{padding-bottom:0!important}",
   });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(200);
@@ -48,7 +50,7 @@ for (const [name, hash, path, act] of SHOTS) {
   test(`before: ${name}`, async ({ page }, info) => {
     await page.route(/^https?:\/\/fonts\./, (r) => r.abort());
     await page.clock.setFixedTime(new Date(DEMO_NOW));
-    await page.goto(PROTO + hash);
+    await page.goto(name === "home" ? SKETCH : PROTO + hash);
     await settle(page);
     if (act) await act(page);
     await page.screenshot({

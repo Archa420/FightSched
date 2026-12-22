@@ -20,10 +20,9 @@
 }
 .sec-title {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-sec);
   line-height: 1;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .sec-head .more {
@@ -31,10 +30,9 @@
 }
 .title {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-page);
   line-height: 0.95;
-  text-transform: uppercase;
   margin: 32px 0 24px;
   overflow-wrap: anywhere;
 }
@@ -43,7 +41,6 @@
   font-family: var(--f-head);
   font-weight: 600;
   font-size: 15px;
-  text-transform: uppercase;
 }
 .more {
   display: inline-flex;
@@ -52,7 +49,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-nav);
-  text-transform: uppercase;
   color: var(--ink);
   border-bottom: 2px solid var(--accent);
   padding-bottom: 2px;
@@ -95,7 +91,6 @@
   font-weight: 700;
   font-size: var(--t-nav);
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -178,8 +173,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-2);
 }
 .back svg {
@@ -215,7 +208,6 @@
   font-family: var(--f-head);
   font-weight: 600;
   font-size: 20px;
-  text-transform: uppercase;
   color: var(--inactive);
 }
 .tabs button:hover {
@@ -223,7 +215,7 @@
 }
 .tabs button[aria-pressed="true"] {
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 700;
 }
 .tabs button[aria-pressed="true"]::after {
   content: "";
@@ -251,7 +243,6 @@
   font-family: var(--f-head);
   font-weight: 600;
   font-size: var(--t-nav);
-  text-transform: uppercase;
   color: var(--text-2);
 }
 .chip:hover {
@@ -294,7 +285,6 @@
   font-family: var(--f-head);
   font-weight: 600;
   font-size: var(--t-nav);
-  text-transform: uppercase;
   max-width: 100%;
 }
 .select svg {
@@ -365,8 +355,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--label);
   white-space: nowrap;
 }
@@ -405,9 +393,7 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 .badge.black {
   background: var(--ink);
@@ -417,7 +403,7 @@ a.badge:hover {
   text-decoration: underline;
 }
 .tag-title {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* ---------- photo slots ---------- */
@@ -481,8 +467,6 @@ a.badge:hover {
   font-family: var(--f-head);
   font-weight: 600;
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted-dark);
 }
 
@@ -495,11 +479,10 @@ a.badge:hover {
   height: 64px;
   flex: none;
   font-family: var(--f-head);
-  text-transform: uppercase;
 }
 .date b {
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 .date small {
@@ -527,7 +510,7 @@ a.badge:hover {
 }
 .statband b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 34px;
   line-height: 1;
 }
@@ -554,13 +537,11 @@ a.badge:hover {
   font-weight: 600;
   font-size: 0.55em;
   line-height: 1.1;
-  text-transform: uppercase;
 }
 .nm-last {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.95;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 

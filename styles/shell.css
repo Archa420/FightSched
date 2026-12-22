@@ -1,77 +1,102 @@
-/* Shell: top bar, phone bars, footer, promo bar. */
+/* Shell: top bars, belt, tab bar, footer (design v2). */
 
-/* ---------- desktop top bar ---------- */
+/* ---------- desktop top bar: ink, full width ---------- */
 .topbar {
-  padding: 0 var(--gut);
   position: relative;
   z-index: 20;
+  background: var(--ink);
+  color: var(--on-dark);
 }
 .topbar-in {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: stretch;
-  max-width: var(--w);
+  gap: 32px;
   height: var(--top-h);
-  margin: 0 auto;
-  background: var(--surface);
-  box-shadow: var(--shadow);
 }
 .topnav {
   display: flex;
   align-items: stretch;
   gap: 4px;
-  padding: 0 16px;
-}
-.topnav.right {
-  justify-content: flex-end;
 }
 .topnav a {
   position: relative;
   display: flex;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 12px;
   font-family: var(--f-head);
-  font-weight: 600;
-  font-size: var(--t-nav);
-  text-transform: uppercase;
-  color: var(--text-2);
+  font-weight: 500;
+  font-size: 17px;
+  color: #d2d2d6;
 }
 .topnav a:hover {
-  color: var(--ink);
+  color: var(--on-dark);
 }
 .topnav a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 800;
+  color: var(--on-dark);
+  font-weight: 700;
 }
 .topnav a[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 12px;
+  right: 12px;
   bottom: 0;
-  height: var(--bar);
+  height: var(--bar-win);
   background: var(--accent);
 }
 .wordmark {
   display: flex;
   align-items: center;
   font-family: var(--f-head);
-  font-weight: 800;
-  font-size: 26px;
+  font-weight: 700;
+  font-size: 25px;
   line-height: 1;
-  letter-spacing: 0;
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink);
 }
 .dark .wordmark {
   color: var(--on-dark);
 }
+.topbar .auth-link {
+  align-self: center;
+  margin-left: auto;
+  padding: 7px 16px;
+  border: 2px solid var(--on-dark);
+  color: var(--on-dark);
+  font-weight: 600;
+}
+.topbar .auth-link:hover {
+  background: var(--on-dark);
+  color: var(--ink);
+}
+
+/* ---------- belt: the site's mark, under the header and above the main bout only ---------- */
+.belt {
+  height: 16px;
+  background: var(--ink) url("/img/sports/josta.svg") center / 48px 16px repeat-x;
+}
 
 /* ---------- phone bars ---------- */
 .mtop,
 .tabbar {
   display: none;
+}
+
+@media (max-width: 1000px) {
+  .topbar-in {
+    gap: 16px;
+  }
+  .topnav a {
+    padding: 0 6px;
+    font-size: 16px;
+  }
+  .topnav a[aria-current="page"]::after {
+    left: 6px;
+    right: 6px;
+  }
+  .wordmark {
+    font-size: 22px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -84,11 +109,11 @@
     z-index: 30;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: var(--top-h);
+    gap: 4px;
+    height: calc(var(--top-h) + env(safe-area-inset-top));
     padding: env(safe-area-inset-top) var(--gut) 0;
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--ink);
+    color: var(--on-dark);
   }
   .mtop .wordmark {
     font-size: 22px;
@@ -98,19 +123,27 @@
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-right: -10px;
-    color: var(--icon);
+    margin-left: auto;
+    color: #d2d2d6;
   }
   .mfav svg {
     width: 24px;
     height: 24px;
   }
   .mfav[aria-current="page"] {
-    color: var(--ink);
+    color: var(--on-dark);
   }
   .mfav[aria-current="page"] svg {
     fill: var(--accent);
-    stroke: var(--ink);
+    stroke: var(--accent);
+  }
+  .mtop .auth-link {
+    padding: 5px 12px;
+    border: 2px solid var(--on-dark);
+    color: var(--on-dark);
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
   }
   .tabbar {
     position: fixed;
@@ -122,42 +155,39 @@
     grid-template-columns: repeat(5, 1fr);
     height: calc(var(--tab-h) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--surface);
-    border-top: 1px solid var(--line);
+    background: var(--ink);
   }
   .tabbar a {
-    position: relative;
     display: grid;
     place-content: center;
     justify-items: center;
     gap: 3px;
     min-width: 0;
+    padding: 0 2px;
     font-family: var(--f-head);
-    font-weight: 600;
-    font-size: 12px;
-    text-transform: uppercase;
-    color: var(--inactive);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.1;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: #d2d2d6;
   }
   .tabbar svg {
     width: 22px;
     height: 22px;
-    color: var(--icon);
   }
   .tabbar a[aria-current="page"] {
-    color: var(--ink);
-    font-weight: 800;
-  }
-  .tabbar a[aria-current="page"] svg {
-    color: var(--ink);
-  }
-  .tabbar a[aria-current="page"]::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 18%;
-    right: 18%;
-    height: var(--bar);
     background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .tabbar :focus-visible {
+    outline-offset: -4px;
+  }
+}
+@media (max-width: 380px) {
+  .tabbar a {
+    font-size: 12px;
   }
 }
 
@@ -166,6 +196,10 @@
   display: block;
   min-height: 60vh;
   padding-bottom: 64px;
+}
+.footer {
+  background: var(--ink);
+  color: var(--on-dark);
 }
 .footer-in {
   display: flex;
@@ -183,124 +217,14 @@
 .footer .wordmark {
   font-size: 22px;
 }
-/* reserve room for the fixed bars so nothing hides behind them */
+.footer .credit {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+.footer .credit a {
+  text-decoration: underline;
+}
+/* reserve room for the fixed tab bar so nothing hides behind it */
 body {
-  padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + var(--promo-h));
-}
-:root.has-promo {
-  --promo-h: 64px;
-}
-
-/* ---------- promo bar ---------- */
-.promo {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--tab-h) + env(safe-area-inset-bottom));
-  z-index: 35;
-  height: var(--promo-h);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.promo-in {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 100%;
-  max-width: calc(var(--w) + 2 * var(--gut));
-  margin: 0 auto;
-  padding: 0 var(--gut);
-}
-.promo-txt {
-  display: flex;
-  align-items: baseline;
-  gap: 4px 16px;
-  flex: 1;
-  min-width: 0;
-  font-family: var(--f-head);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.promo-ev {
-  font-weight: 800;
-  font-size: 20px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.promo-date,
-.promo-m {
-  font-weight: 600;
-  font-size: var(--t-nav);
-}
-.promo .btn-outline {
-  border-color: var(--on-accent);
-  color: var(--on-accent);
-  height: 40px;
-  flex: none;
-}
-.promo .btn-outline:hover {
-  background: var(--on-accent);
-  color: var(--accent);
-}
-.promo-x {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  margin-right: -8px;
-  border: 0;
-  background: none;
-  color: var(--on-accent);
-}
-.promo-x svg {
-  width: 22px;
-  height: 22px;
-}
-.promo :focus-visible {
-  outline-color: var(--on-accent);
-}
-
-@media (max-width: 760px) {
-  :root.has-promo {
-    --promo-h: 60px;
-  }
-  .promo-in {
-    gap: 10px;
-  }
-  .promo-txt {
-    display: grid;
-    gap: 0;
-    line-height: 1.15;
-  }
-  .promo-ev {
-    font-size: 16px;
-  }
-  .promo-date {
-    font-size: 13px;
-  }
-  .promo-m {
-    display: none;
-  }
-  .promo .btn-outline {
-    padding: 0 12px;
-    height: 36px;
-    font-size: 14px;
-  }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .promo-m {
-    display: none;
-  }
-  .topnav a {
-    padding: 0 8px;
-  }
-  .topnav a[aria-current="page"]::after {
-    left: 8px;
-    right: 8px;
-  }
-  .wordmark {
-    font-size: 22px;
-  }
+  padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom));
 }

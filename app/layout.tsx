@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Barlow_Semi_Condensed } from "next/font/google";
+import { Chakra_Petch } from "next/font/google";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components.css";
@@ -9,19 +9,12 @@ import "@/styles/event.css";
 import "@/styles/lists.css";
 import "@/styles/admin.css";
 
-// Headings, names, nav, buttons, labels and numbers.
-const head = Barlow_Condensed({
-  variable: "--font-head",
+// One family for the whole site, panel included. Headings, names and records 700, buttons and
+// emphasis 600, nav 500, text 400. --font-head and --font-body both point at it.
+const chakra = Chakra_Petch({
+  variable: "--font-chakra",
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
-
-// Body text.
-const body = Barlow_Semi_Condensed({
-  variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -40,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="lv" className={`${head.variable} ${body.variable}`}>
+    <html lang="lv" className={chakra.variable}>
       <body>{children}</body>
     </html>
   );

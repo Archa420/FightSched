@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * Design-review screenshots: `STEP=04 pnpm review` writes
  * docs/design-review/step-04/{before,after}/<page>-<width>.png.
- * "before" is the approved prototype; "after" is the app. Both run with the clock pinned.
+ * "before" is the approved sketch (home, docs/design-v2) or prototype; "after" is the app. Both run with the clock pinned.
  */
 const port = Number(process.env.PORT ?? 3100);
 export const DEMO_NOW = "2026-12-03T12:00:00+02:00";

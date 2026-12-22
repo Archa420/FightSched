@@ -70,7 +70,6 @@ ol {
 /* condensed display type */
 .cond {
   font-family: var(--f-head);
-  text-transform: uppercase;
   letter-spacing: 0;
 }
 .num,
@@ -81,8 +80,6 @@ ol {
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--label);
 }
 .dark .label {

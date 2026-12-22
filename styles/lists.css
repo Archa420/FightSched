@@ -59,7 +59,7 @@
   color: var(--ink);
 }
 .tbl-row .tc.on {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
 }
 .ftbl .tbl-row .tbl-r b {
@@ -106,7 +106,7 @@
   width: 36px;
   height: 36px;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
 }
 .out-U {
@@ -131,7 +131,6 @@
   font-weight: 700;
   font-size: 19px;
   line-height: 1.1;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .hrow-main small {
@@ -142,7 +141,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 15px;
-  text-transform: uppercase;
   color: var(--text-2);
   white-space: nowrap;
 }
@@ -161,7 +159,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 20px;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .form-col {
@@ -201,7 +198,7 @@
 }
 .bar-row b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
   text-align: right;
 }
@@ -229,9 +226,8 @@
   background: var(--ink);
   color: var(--on-dark);
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
-  text-transform: uppercase;
 }
 .tape thead th:first-child,
 .tape td:first-child {
@@ -302,10 +298,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-name);
   line-height: 1;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .bh-side.s-b .bh-n {
@@ -331,9 +326,8 @@
 }
 .bh-mid .bvs {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 28px;
-  text-transform: uppercase;
 }
 .bh-mid .mid {
   min-width: 120px;

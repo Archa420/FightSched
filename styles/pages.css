@@ -26,7 +26,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 17px;
-  text-transform: uppercase;
   color: var(--on-dark);
 }
 .ls-go {
@@ -36,7 +35,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-nav);
-  text-transform: uppercase;
   border-bottom: 2px solid var(--accent);
   white-space: nowrap;
 }
@@ -112,10 +110,9 @@
 .hero-m {
   margin: 8px 0 10px;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-hero);
   line-height: 0.95;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .hero-m a:hover {
@@ -127,7 +124,6 @@
   font-family: var(--f-head);
   font-weight: 600;
   font-size: 15px;
-  text-transform: uppercase;
   color: var(--text-2);
 }
 .tagline .tag-title {
@@ -156,7 +152,7 @@
 }
 .hf b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
 }
 .hero-when {
@@ -203,7 +199,7 @@
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
 }
 .topf-txt {
@@ -224,7 +220,6 @@
   font-weight: 700;
   font-size: 20px;
   line-height: 1.1;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .topf-r {
@@ -233,7 +228,7 @@
 }
 .topf-r b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
 }
 .topf-r small {
@@ -271,10 +266,9 @@
 .band-m {
   margin: 8px 0 6px;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 48px;
   line-height: 0.95;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .band-when {
@@ -384,10 +378,9 @@
 }
 .ev-name {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 22px;
   line-height: 1.05;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .ev-a:hover .ev-name {
@@ -403,7 +396,6 @@
   font-weight: 700;
   font-size: 18px;
   line-height: 1.15;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .ev-st {
@@ -487,7 +479,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 15px;
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -519,14 +510,13 @@
   font-weight: 700;
   font-size: 19px;
   line-height: 1.15;
-  text-transform: uppercase;
 }
 .rc-n {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .rc-f.w {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
 }
 .rc-f.w::before {
@@ -550,9 +540,8 @@
 }
 .rc-m b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
-  text-transform: uppercase;
 }
 .rc-m small {
   font-size: 14px;
@@ -578,8 +567,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .tbl-head .on {
   color: var(--accent);
@@ -606,7 +593,7 @@ a.tbl-row:hover {
 }
 .rank-t {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
 }
 .tbl-main {
@@ -622,7 +609,6 @@ a.tbl-row:hover {
   font-weight: 700;
   font-size: 20px;
   line-height: 1.1;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .tbl-main small {
@@ -636,7 +622,7 @@ a.tbl-row:hover {
 }
 .tbl-r b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 22px;
 }
 .tbl-r small {

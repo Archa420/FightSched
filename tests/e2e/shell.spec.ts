@@ -37,15 +37,34 @@ test("the wordmark is the home link", async ({ page, isMobile }) => {
   );
 });
 
-test("uses the light tokens and both Barlow faces", async ({ page }) => {
+test("uses the white tokens and Chakra Petch everywhere", async ({ page }) => {
   await page.goto("/");
   const body = page.locator("body");
-  await expect(body).toHaveCSS("background-color", "rgb(243, 243, 243)");
-  expect(await body.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(
-    /Barlow Semi Condensed/,
-  );
-  const h = page.locator(".wordmark").first();
-  expect(await h.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Barlow Condensed/);
+  await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  for (const el of [body, page.locator(".wordmark").first(), page.locator("h1").first()]) {
+    const family = await el.evaluate((x) => getComputedStyle(x).fontFamily);
+    expect(family).toMatch(/Chakra[ _]Petch/);
+    expect(family).not.toMatch(/Barlow/);
+  }
+  // Latvian letters come from the same face, not from a fallback.
+  expect(
+    await page.evaluate(() => document.fonts.check('16px "Chakra Petch"', "āčēģīķļņšūž")),
+  ).toBe(true);
+});
+
+test("the header is ink; there is no promo bar", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const bar = isMobile ? page.locator(".mtop") : page.locator(".topbar");
+  await expect(bar).toHaveCSS("background-color", "rgb(17, 17, 20)");
+  await expect(bar.getByRole("link", { name: "Pieslēgties" })).toBeVisible();
+  await expect(page.locator(".promo")).toHaveCount(0);
+  if (isMobile) {
+    await expect(page.locator(".tabbar")).toHaveCSS("background-color", "rgb(17, 17, 20)");
+    await expect(page.locator(".tabbar [aria-current=page]")).toHaveCSS(
+      "background-color",
+      "rgb(245, 197, 24)",
+    );
+  }
 });
 
 test("unknown routes show the not-found line", async ({ page }) => {
@@ -58,33 +77,6 @@ test("unknown routes show the not-found line", async ({ page }) => {
 test("old prototype hash links land on their pages", async ({ page }) => {
   await page.goto("/#e-bfn14");
   await expect(page).toHaveURL("/sacensibas/bfn14");
-});
-
-test.describe("promo bar", () => {
-  test("hides for the session with ×, and never shows on its own event", async ({ page }) => {
-    await page.goto("/");
-    const promo = page.locator(".promo");
-    await expect(promo).toContainText("Baltic Fight Night 14");
-    await expect(promo.getByRole("link", { name: "Cīņu kartīte" })).toHaveAttribute(
-      "href",
-      "/sacensibas/bfn14",
-    );
-    // nothing hides behind it: the page reserves its height
-    const pad = await page.evaluate(() =>
-      parseFloat(getComputedStyle(document.body).paddingBottom),
-    );
-    expect(pad).toBeGreaterThanOrEqual((await promo.boundingBox())!.height);
-
-    await page.goto("/sacensibas/bfn14");
-    await expect(promo).toHaveCount(0);
-
-    await page.goto("/");
-    await promo.getByRole("button", { name: "Aizvērt" }).click();
-    await expect(promo).toHaveCount(0);
-    await page.reload();
-    await expect(page.locator(".wordmark:visible").first()).toBeVisible();
-    await expect(promo).toHaveCount(0);
-  });
 });
 
 test("no horizontal scroll at 360 px", async ({ page }) => {

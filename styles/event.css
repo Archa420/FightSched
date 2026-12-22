@@ -41,10 +41,9 @@
   margin: 14px 0 14px;
   max-width: 900px;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-page);
   line-height: 0.95;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .ehead-lines {
@@ -108,9 +107,8 @@
 }
 .evbar-txt b {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -211,7 +209,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 20px;
-  text-transform: uppercase;
   color: var(--text-2);
   padding-bottom: 0.1em;
 }
@@ -253,23 +250,20 @@
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .mid {
   display: grid;
   justify-items: center;
   text-align: center;
   font-family: var(--f-head);
-  text-transform: uppercase;
 }
 .mid b {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 17px;
 }
 .mid small {
@@ -302,7 +296,7 @@
 }
 .champ {
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 700;
   border-bottom: var(--bar) solid var(--accent);
 }
 .bracket {
@@ -388,14 +382,13 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 16px;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .bm-line + .bm-line {
   border-top: 1px solid var(--line);
 }
 .bm-line.w {
-  font-weight: 800;
+  font-weight: 700;
 }
 .bm-line.w::before {
   content: "";
@@ -453,10 +446,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 24px;
   line-height: 1.05;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .vs-side.r .vs-name {
@@ -514,10 +506,9 @@
   flex: 1;
   min-width: 0;
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 28px;
   line-height: 1;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .x {
@@ -579,8 +570,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   border-bottom: 0;
 }
 .score thead th:first-child,
@@ -597,7 +586,7 @@
   font-family: var(--f-head);
 }
 .score .tot b {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
 }
 .score .tot small {
@@ -608,8 +597,7 @@
 }
 .score .stop {
   font-family: var(--f-head);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 .notiek {
   display: inline-flex;

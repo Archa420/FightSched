@@ -1,4 +1,5 @@
 docs/prototype/
+docs/design-v2/
 pnpm-lock.yaml
 .next/
 supabase/.temp/

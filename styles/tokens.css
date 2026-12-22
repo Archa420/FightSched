@@ -1,26 +1,26 @@
-/* Design tokens. Light pages with dark bands; gold is the only accent and is used as a fill
-   (badges, bars, underlines, primary buttons) with --on-accent text. Never gold text on light.
-   Do not add colours here without owner approval. */
+/* Design tokens (design v2, docs/design-v2/skice.html). White pages with ink bands; gold is the
+   only accent and is used as a fill or bar with ink text. Gold text only on ink, never on white or
+   grey. Do not add colours here without owner approval. */
 :root {
   /* surfaces */
-  --page: #f3f3f3;
+  --page: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #f3f3f3;
-  --ink: #19191e; /* text, black buttons, dark panels and bands */
-  --band: #3f3f3f; /* grey band */
-  --count-bg: #131313; /* countdown box */
+  --surface-hover: #f4f4f5;
+  --ink: #111114; /* text, black buttons, dark panels and bands */
+  --band: #111114; /* grey band */
+  --count-bg: #111114; /* countdown box */
 
   /* text */
-  --text-2: #585b63; /* secondary text */
-  --label: #676767; /* labels */
-  --inactive: #6e6e6e; /* inactive text, losers, undecided slots */
+  --text-2: #55575e; /* secondary text */
+  --label: #55575e; /* labels */
+  --inactive: #55575e; /* inactive text, losers, undecided slots */
   --on-dark: #ffffff;
-  --muted-dark: #a4a7ac; /* secondary text on dark only */
-  --icon: #8a8a8a;
+  --muted-dark: #c5c5ca; /* secondary text on dark only */
+  --icon: #6b6d74;
 
   /* lines and fills */
-  --line: #dfdfdf;
-  --line-dark: #3f3f3f;
+  --line: #d9d9dc;
+  --line-dark: #3a3a40;
   --track: #e6e6e6;
   --res-draw: #dfdfdf;
   --sil-light: #cfcfcf;
@@ -28,34 +28,36 @@
 
   /* accent */
   --accent: #f5c518;
-  --on-accent: #111111;
+  --sport-kik: #e9e9eb; /* kickboxing card */
+  --on-accent: #111114;
 
   /* bars */
   --bar: 3px;
   --bar-win: 4px;
   --diag: 5px;
 
-  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  /* no shadows: a hairline where a card needs an edge */
+  --shadow: 0 0 0 1px var(--line);
 
-  /* type: --font-* are set by next/font in app/layout.tsx */
-  --f-head: var(--font-head), "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
-  --f-body:
-    var(--font-body), "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  /* type: --font-chakra is set by next/font in app/layout.tsx; head and body are the same family */
+  --font-head: var(--font-chakra);
+  --font-body: var(--font-chakra);
+  --f-head: var(--font-head), "Chakra Petch", system-ui, sans-serif;
+  --f-body: var(--font-body), "Chakra Petch", system-ui, sans-serif;
   --t-page: 36px;
   --t-hero: 34px;
-  --t-sec: 24px;
+  --t-sec: 26px;
   --t-name: 18px;
   --t-nav: 15px;
-  --t-label: 13px;
+  --t-label: 14px;
   --t-body: 16px;
 
   /* layout */
-  --w: 1220px;
+  --w: 1220px; /* content width (sketch: 1268 incl. 24px gutters) */
   --gut: 16px;
   --btn-h: 44px;
-  --top-h: 56px;
-  --tab-h: 64px;
-  --promo-h: 0px; /* set by the promo bar while it shows */
+  --top-h: 58px;
+  --tab-h: 62px;
 
   color-scheme: light;
 }
@@ -64,10 +66,10 @@
   :root {
     --t-page: 56px;
     --t-hero: 52px;
-    --t-sec: 32px;
+    --t-sec: 30px;
     --t-name: 28px;
     --gut: 24px;
-    --top-h: 72px;
+    --top-h: 68px;
     --tab-h: 0px;
   }
 }

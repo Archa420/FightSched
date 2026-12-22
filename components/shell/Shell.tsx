@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { AuthButton } from "./AuthButton";
+import { PHOTO_LICENSE, photoCredits } from "@/lib/sports";
 import { NAV, sectionOf } from "./nav";
 
 function useSection() {
@@ -12,7 +13,6 @@ function useSection() {
 }
 
 const cur = (on: boolean) => (on ? ("page" as const) : undefined);
-const item = (href: string) => NAV.find((n) => n.href === href)!;
 
 function Wordmark({ current }: { current?: boolean }) {
   return (
@@ -22,46 +22,38 @@ function Wordmark({ current }: { current?: boolean }) {
   );
 }
 
-/** Desktop: white bar at content width. Sacensības, Cīkstoņi, Komandas · wordmark · Rezultāti, Favorīti. */
+/** Desktop: ink bar across the page. Wordmark, the sections next to it, "Pieslēgties" on the right. */
 export function TopBar() {
   return <TopBarView section={useSection()} />;
 }
 
 export function TopBarView({ section }: { section: string | null }) {
-  const link = (href: string) => {
-    const n = item(href);
-    return (
-      <Link key={href} href={href} aria-current={cur(section === href)}>
-        {n.label}
-      </Link>
-    );
-  };
   return (
-    <header className="topbar">
-      <div className="topbar-in">
-        <nav className="topnav left" aria-label="Galvenā izvēlne">
-          {["/sacensibas", "/cikstoni", "/komandas"].map(link)}
-        </nav>
+    <header className="topbar dark">
+      <div className="wrap topbar-in">
         <Wordmark current={section === "/"} />
-        <nav className="topnav right" aria-label="Rezultāti un favorīti">
-          {["/rezultati", "/favoriti"].map(link)}
-          <AuthButton />
+        <nav className="topnav" aria-label="Galvenā izvēlne">
+          {NAV.slice(1).map((n) => (
+            <Link key={n.href} href={n.href} aria-current={cur(section === n.href)}>
+              {n.label}
+            </Link>
+          ))}
         </nav>
+        <AuthButton />
       </div>
     </header>
   );
 }
 
-/** Phone: white top bar with the wordmark and the favourites star. */
+/** Phone: ink top bar with the wordmark, the favourites star and "Pieslēgties". */
 export function MobileTopBar() {
   return <MobileTopBarView section={useSection()} />;
 }
 
 export function MobileTopBarView({ section }: { section: string | null }) {
   return (
-    <header className="mtop">
+    <header className="mtop dark">
       <Wordmark current={section === "/"} />
-      <AuthButton />
       <Link
         className="mfav"
         href="/favoriti"
@@ -70,18 +62,19 @@ export function MobileTopBarView({ section }: { section: string | null }) {
       >
         <Icon name="star" />
       </Link>
+      <AuthButton />
     </header>
   );
 }
 
-/** Phone: bottom tab bar, first five sections. The active tab gets a gold bar and bold ink. */
+/** Phone: ink bottom tab bar, first five sections. The active tab is a gold field. */
 export function TabBar() {
   return <TabBarView section={useSection()} />;
 }
 
 export function TabBarView({ section }: { section: string | null }) {
   return (
-    <nav className="tabbar" aria-label="Galvenā izvēlne">
+    <nav className="tabbar dark" aria-label="Galvenā izvēlne">
       {NAV.slice(0, 5).map((n) => (
         <Link key={n.href} href={n.href} aria-current={cur(section === n.href)}>
           <Icon name={n.icon} />
@@ -100,9 +93,39 @@ export function Footer() {
           Cīņu kalendārs
         </Link>
         <p>Demo versija ar izdomātiem datiem</p>
+        <PhotoCredit />
       </div>
     </footer>
   );
+}
+
+/** The sport photos are CC BY 2.0: name the authors. Nothing shows when no photo has an author. */
+function PhotoCredit() {
+  const c = photoCredits();
+  if (!c.length) return null;
+  return (
+    <p className="credit">
+      Foto:{" "}
+      {c.map((x, i) => (
+        <span key={x.href}>
+          {i ? ", " : null}
+          <a href={x.href} rel="noopener noreferrer">
+            {x.author}
+          </a>
+        </span>
+      ))}
+      .{" "}
+      <a href={PHOTO_LICENSE.href} rel="noopener noreferrer">
+        {PHOTO_LICENSE.name}
+      </a>
+      , pārveidoti melnbalti un apgriezti.
+    </p>
+  );
+}
+
+/** Belt pattern, the site's mark: under the header and between the sport cards and the main bout. */
+export function Belt() {
+  return <div className="belt" aria-hidden="true" />;
 }
 
 /** Old prototype links (#e-bfn14, #c-ozols…) land on their new paths. */

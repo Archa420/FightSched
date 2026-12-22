@@ -25,7 +25,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: var(--t-nav);
-  text-transform: uppercase;
 }
 .adm-nav a {
   padding: 6px 0;
@@ -51,7 +50,6 @@
   color: var(--on-dark);
   font-family: var(--f-head);
   font-weight: 700;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .adm-main {
@@ -66,10 +64,9 @@
 }
 .adm-head h1 {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-page);
   line-height: 1;
-  text-transform: uppercase;
 }
 .adm-head .actions {
   margin-left: auto;
@@ -79,9 +76,8 @@
 }
 .adm-h2 {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 22px;
-  text-transform: uppercase;
   margin: 32px 0 12px;
 }
 
@@ -137,7 +133,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 13px;
-  text-transform: uppercase;
   border: 1px solid var(--ink);
 }
 .adm-badge.pending {
@@ -219,7 +214,6 @@
   font-family: var(--f-head);
   font-weight: 700;
   font-size: 15px;
-  text-transform: uppercase;
   color: var(--label);
 }
 .field input,
@@ -312,10 +306,9 @@ fieldset.field {
 }
 .auth-box h1 {
   font-family: var(--f-head);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-page);
   line-height: 1;
-  text-transform: uppercase;
   margin-bottom: 8px;
 }
 .auth-box .lead {
@@ -335,14 +328,8 @@ fieldset.field {
 /* ---------- public header: login link ---------- */
 .auth-link {
   font-family: var(--f-head);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--t-nav);
-  text-transform: uppercase;
-}
-.mtop .auth-link {
-  margin-left: auto;
-  margin-right: 12px;
-  font-size: 15px;
 }
 
 /* ---------- public event page: participants ---------- */
@@ -386,7 +373,6 @@ fieldset.field {
   padding: 10px 0;
   font-family: var(--f-head);
   font-size: var(--t-nav);
-  text-transform: uppercase;
   color: var(--text-2);
 }
 .adm-tabs a:hover {
@@ -399,7 +385,6 @@ fieldset.field {
   margin: 0 0 12px;
   font-family: var(--f-head);
   font-size: var(--t-name);
-  text-transform: uppercase;
 }
 .bout-list {
   padding: 0;
@@ -442,8 +427,6 @@ fieldset.field {
   padding: 1px 8px;
   font-family: var(--f-head);
   font-size: var(--t-label);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   border: 1px solid var(--ink);
 }
 .corner-tag.red {
@@ -533,7 +516,6 @@ fieldset.field {
   padding: 0 4px;
   font-family: var(--f-head);
   font-size: var(--t-nav);
-  text-transform: uppercase;
 }
 .score-btns {
   display: grid;

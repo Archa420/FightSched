@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import {
+  Belt,
   Footer,
   LegacyHash,
   MobileTopBar,
@@ -9,11 +10,10 @@ import {
   TopBar,
   TopBarView,
 } from "@/components/shell/Shell";
-import { Promo } from "@/components/shell/Promo";
 import { FiltersProvider } from "@/lib/client/filters";
 
-// Desktop: white top bar at content width. Phone: top bar + bottom tab bar.
-// The promo bar is fixed to the bottom (above the tab bar on phones).
+// Desktop: ink top bar across the page. Phone: ink top bar + ink bottom tab bar. The belt pattern
+// sits under the header.
 // The bars read the URL, so each streams in; the fallback is the same bar without an active item.
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
@@ -24,13 +24,11 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
       <Suspense fallback={<MobileTopBarView section={null} />}>
         <MobileTopBar />
       </Suspense>
+      <Belt />
       <main className="page-main" id="main">
         {children}
       </main>
       <Footer />
-      <Suspense fallback={null}>
-        <Promo />
-      </Suspense>
       <Suspense fallback={<TabBarView section={null} />}>
         <TabBar />
       </Suspense>
