@@ -3,10 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/Button";
+import { BoutEditor } from "@/components/admin/BoutEditor";
 import { EventForm } from "@/components/admin/EventForm";
 import { AdminHead, Empty, Loading } from "@/components/admin/Page";
 import { CORNER, ageText, kg } from "@/lib/admin/fmt";
-import { ageGroups, fedEvents, fedRegistrations, venues, weightClasses } from "@/lib/admin/data";
+import {
+  ageGroups,
+  cornerCandidates,
+  eventBouts,
+  fedEvents,
+  fedRegistrations,
+  officialsFor,
+  venues,
+  weightClasses,
+} from "@/lib/admin/data";
 import { myFederations } from "@/lib/admin/federations";
 import { requireFederation } from "@/lib/admin/session";
 import { getNow } from "@/lib/data/now";
@@ -38,6 +48,12 @@ async function EventEdit({
     getNow(),
   ]);
   if (!event) notFound();
+  const fightNight = event.type === "fight_night";
+  const [bouts, candidates, officials] = await Promise.all([
+    eventBouts(event.id),
+    fightNight ? cornerCandidates(event.id, event.sport) : Promise.resolve([]),
+    fightNight ? officialsFor(event.organization_id) : Promise.resolve([]),
+  ]);
   const isPublic = ["published", "live", "finished"].includes(event.status);
   return (
     <>
@@ -52,14 +68,52 @@ async function EventEdit({
             Publiskā lapa
           </ButtonLink>
         )}
+        {isPublic && bouts.length > 0 && (
+          <ButtonLink variant="gold" href={`/admin/sacensibas/${event.id}/tiesraide`}>
+            Tiešraide
+          </ButtonLink>
+        )}
       </AdminHead>
+      <nav className="adm-tabs" aria-label="Pasākuma sadaļas">
+        <a href="#pamatinfo">Pamatinfo</a>
+        <a href="#cinas">Cīņas ({bouts.length})</a>
+        <a href="#dalibnieki">Dalībnieki ({accepted.length})</a>
+      </nav>
       {sp.zina === "saglabats" && (
         <p className="adm-ok" style={{ marginBottom: 16 }}>
           Saglabāts.
         </p>
       )}
 
-      <h2 className="adm-h2">Dalībnieki ({accepted.length})</h2>
+      <h2 className="adm-h2" id="pamatinfo">
+        Pamatinfo
+      </h2>
+      <EventForm
+        event={event}
+        federations={feds}
+        classes={classes}
+        ageGroups={groups}
+        venues={places}
+      />
+
+      <h2 className="adm-h2" id="cinas">
+        Cīņas
+      </h2>
+      {fightNight ? (
+        <BoutEditor
+          event={{ id: event.id, sport: event.sport, organization_id: event.organization_id }}
+          bouts={bouts}
+          candidates={candidates}
+          officials={officials}
+          classes={classes}
+        />
+      ) : (
+        <Empty>Turnīra cīņas veido turnīra tabula: tās redaktors būs atsevišķi.</Empty>
+      )}
+
+      <h2 className="adm-h2" id="dalibnieki">
+        Dalībnieki ({accepted.length})
+      </h2>
       <div className="adm-list">
         {accepted.length === 0 && <Empty>Vēl nav apstiprinātu dalībnieku.</Empty>}
         {accepted.map((r) => (
@@ -88,15 +142,6 @@ async function EventEdit({
           </div>
         ))}
       </div>
-
-      <h2 className="adm-h2">Pasākuma dati</h2>
-      <EventForm
-        event={event}
-        federations={feds}
-        classes={classes}
-        ageGroups={groups}
-        venues={places}
-      />
     </>
   );
 }

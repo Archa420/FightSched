@@ -438,3 +438,119 @@ export async function federations() {
     }),
   );
 }
+
+/* ---------- card builder and live ---------- */
+
+export type AdminCorner = {
+  corner: "red" | "blue";
+  fighter_id: string | null;
+  entrant_name: string | null;
+  entrant_country: string | null;
+  slot_label: string | null;
+  fighter: { full_name: string; slug: string; country: Country } | null;
+};
+export type AdminBout = {
+  id: string;
+  position: number;
+  weight_class_id: string | null;
+  weight_label: string;
+  rounds: number;
+  round_minutes: number;
+  title: string | null;
+  is_main_event: boolean;
+  note: string | null;
+  status: "scheduled" | "live" | "finished" | "cancelled";
+  current_round: number | null;
+  round_started_at: string | null;
+  clock_paused_ms: number;
+  stage: string | null;
+  corners: AdminCorner[];
+  judges: { seat: number; official: { id: string; full_name: string } | null }[];
+  result: {
+    winner: "red" | "blue" | "draw" | "nc";
+    method: string | null;
+    detail: string;
+    round: number;
+    time: string;
+  } | null;
+  cards: { official_id: string; round: number; red: number; blue: number }[];
+  /** Accepted registrations tied to this bout, by corner. */
+  regs: { corner: "red" | "blue" | null; status: RegStatus }[];
+};
+
+/** An event's bouts in order, with corners, judges, result and cards. Staff see drafts too. */
+export async function eventBouts(eventId: string): Promise<AdminBout[]> {
+  const sb = await supabaseServer();
+  const { data } = await sb
+    .from("bouts")
+    .select(
+      `id, position, weight_class_id, weight_label, rounds, round_minutes, title, is_main_event, note,
+       status, current_round, round_started_at, clock_paused_ms, stage,
+       corners:bout_corners(corner, fighter_id, entrant_name, entrant_country, slot_label,
+         fighter:fighters(full_name, slug, country)),
+       judges:judge_assignments(seat, official:officials(id, full_name)),
+       result:results(winner, method, detail, round, time),
+       cards:scorecards(official_id, round, red, blue),
+       regs:registrations(corner, status)`,
+    )
+    .eq("event_id", eventId)
+    .order("position");
+  return ((data ?? []) as unknown as AdminBout[]).map((b) => ({
+    ...b,
+    round_minutes: Number(b.round_minutes),
+    // A one-to-one embed comes back as an object or an array, depending on the client version.
+    result: Array.isArray(b.result) ? (b.result[0] ?? null) : b.result,
+    judges: [...b.judges].sort((x, y) => x.seat - y.seat),
+    regs: b.regs.filter((r) => r.status === "accepted"),
+  }));
+}
+
+export type Candidate = {
+  id: string;
+  name: string;
+  country: Country;
+  club: string | null;
+  participant: boolean;
+};
+
+/** Fighters for a corner: the event's accepted participants first, then every public fighter. */
+export async function cornerCandidates(eventId: string, sport: Sport): Promise<Candidate[]> {
+  const sb = await supabaseServer();
+  const [{ data: fighters }, { data: regs }] = await Promise.all([
+    sb
+      .from("fighters")
+      .select("id, full_name, country, club:clubs(name)")
+      .eq("status", "approved")
+      .eq("sport", sport)
+      .order("full_name")
+      .limit(1000),
+    sb.from("registrations").select("fighter_id").eq("event_id", eventId).eq("status", "accepted"),
+  ]);
+  const inEvent = new Set((regs ?? []).map((r) => r.fighter_id as string));
+  const list = (
+    (fighters ?? []) as unknown as {
+      id: string;
+      full_name: string;
+      country: Country;
+      club: { name: string } | null;
+    }[]
+  ).map((f) => ({
+    id: f.id,
+    name: f.full_name,
+    country: f.country,
+    club: f.club?.name ?? null,
+    participant: inEvent.has(f.id),
+  }));
+  return [...list.filter((c) => c.participant), ...list.filter((c) => !c.participant)];
+}
+
+/** Judges the federation can pick: its own and the shared list. */
+export async function officialsFor(orgId: string) {
+  const sb = await supabaseServer();
+  const { data } = await sb
+    .from("officials")
+    .select("id, full_name")
+    .or(`organization_id.eq.${orgId},organization_id.is.null`)
+    .order("full_name");
+  return (data ?? []) as { id: string; full_name: string }[];
+}

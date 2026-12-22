@@ -372,3 +372,91 @@ fieldset.field {
   color: var(--text-2);
   font-size: 15px;
 }
+
+/* ---------- event sections and card builder ---------- */
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.adm-tabs a {
+  padding: 10px 0;
+  font-family: var(--f-head);
+  font-size: var(--t-nav);
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.adm-tabs a:hover {
+  color: var(--ink);
+}
+.adm-h2[id] {
+  scroll-margin-top: calc(var(--top-h) + 12px);
+}
+.adm-h3 {
+  margin: 0 0 12px;
+  font-family: var(--f-head);
+  font-size: var(--t-name);
+  text-transform: uppercase;
+}
+.bout-list {
+  padding: 0;
+  list-style: none;
+}
+.bout-row {
+  flex-wrap: wrap;
+}
+.bout-row .num {
+  font-family: var(--f-head);
+  color: var(--label);
+}
+.bout-row .vs {
+  color: var(--label);
+  font-weight: 400;
+}
+.bout-row .acts .btn.sm {
+  min-width: 44px;
+}
+.bout-form {
+  flex-basis: 100%;
+  margin-top: 12px;
+}
+.corners {
+  align-items: start;
+}
+.corner-pick input[type="search"],
+.corner-pick select {
+  width: 100%;
+  margin-top: 6px;
+}
+.corner-pick .seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+/* Corners are named, not only coloured: red is a filled ink tag, blue an outlined one. */
+.corner-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  font-family: var(--f-head);
+  font-size: var(--t-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--ink);
+}
+.corner-tag.red {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.corner-tag.blue {
+  background: var(--surface);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .bout-row .acts {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
