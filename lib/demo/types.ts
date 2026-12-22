@@ -88,6 +88,11 @@ export type RawEvent = {
   /** Tournament divisions, and the age groups' names by code. */
   divs?: Division[];
   ageNames?: Record<string, string>;
+  /** Accepted registrations not tied to a bout. Only events with any have the key. */
+  participants?: Participant[];
 };
+
+/** A registered participant: name, public fighter id (when public), country, club, weight class. */
+export type Participant = { n: string; id?: string; c: Country; club?: string; w?: string };
 
 export type Division = { id: string; a: string; g: Gender; label: string };
