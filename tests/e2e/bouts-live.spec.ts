@@ -197,7 +197,10 @@ test("the moderator scores three rounds on a phone; the public page follows with
   );
   await page.getByRole("button", { name: "Apstiprināt lēmumu" }).click();
   await expect(page.getByText("Cīņa beigusies")).toBeVisible();
-  await expect(visitor.getByText("Vienbalsīgs lēmums").first()).toBeVisible({ timeout: 5_000 });
+  // The visitor's card row shows the winner and the method ("Lēmums", "3 raundi").
+  await expect(visitor.locator(".brow").first()).toContainText(/Uzvara\s*Lēmums\s*3 raundi/, {
+    timeout: 5_000,
+  });
 
   // Bout 2: KO in round 2 — round 2 is not scored, method, round and time are shown.
   await page.getByRole("link", { name: "Atpakaļ uz tiešraidi" }).click();
