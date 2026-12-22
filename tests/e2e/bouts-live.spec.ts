@@ -107,8 +107,9 @@ test("the federation builds a card of three bouts, reorders it and publishes it"
   await expect(page.getByRole("link", { name: "Publiskā lapa" })).toHaveCount(0);
 
   // Publish; the public page lists the bouts in the new order.
-  await page.locator("select[name=status]").selectOption("published");
-  await page.getByRole("button", { name: "Saglabāt", exact: true }).click();
+  const eventForm = page.locator("form", { has: page.locator("input[name=venue]") });
+  await eventForm.locator("select[name=status]").selectOption("published");
+  await eventForm.getByRole("button", { name: "Saglabāt", exact: true }).click();
   await expect(page).toHaveURL(/zina=saglabats/);
   const link = page.getByRole("link", { name: "Publiskā lapa" }).first();
   slug = (await link.getAttribute("href"))!.split("/").pop()!;
